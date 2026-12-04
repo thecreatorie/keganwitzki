@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-labelledby="t">
+  <title id="t">Kegan Witzki monogram</title>
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <!-- orbit ring (back half) -->
+    <path d="M24 132 C 10 104, 80 74, 140 66 S 222 70, 200 96" stroke="#8a5cff" stroke-width="6" opacity=".9"/>
+    <!-- K -->
+    <path d="M46 52 V168 M46 116 L98 52 M68 92 L104 168" stroke="#ff2d55" stroke-width="10"/>
+    <!-- W -->
+    <path d="M112 52 L132 168 L152 96 L172 168 L192 52" stroke="#fff4f0" stroke-width="10"/>
+    <!-- orbit ring (front half) -->
+    <path d="M200 96 C 214 124, 150 150, 90 158 S 10 154, 24 132" stroke="#8a5cff" stroke-width="6"/>
+    <!-- sparkle -->
+    <path d="M196 18 V42 M184 30 H208" stroke="#ffd166" stroke-width="5"/>
+  </g>
+</svg>
