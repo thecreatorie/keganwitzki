@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Site Audit: keganwitzki.com | Missed Opportunities in Neon</title>
-  <meta name="description" content="A neon-lit audit of keganwitzki.com, his Instagram and his Linktree: where Kegan Witzki is leaving Las Vegas bookings on the table, and how the new site fixes it.">
+  <title>Site Audit: keganwitzki.com | SEO, Performance, AI &amp; Accessibility</title>
+  <meta name="description" content="Technical audit of keganwitzki.com: SEO, performance, AI-assistant visibility and accessibility, with Lighthouse scores before and after the rebuild.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#07050b">
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
@@ -150,6 +150,21 @@
       background: var(--pink); box-shadow: 0 0 14px var(--pink), 0 0 40px var(--pink); }
     footer { color: var(--muted); font-size: .9rem; text-align: center; padding: 0 0 40px; }
 
+
+    /* ---- Category heads, table, checklists ---- */
+    h3.cat { font-family: "Tilt Neon"; font-weight: 400; font-size: clamp(1.5rem, 5vw, 2rem); margin: 40px 0 26px; }
+    .tbl-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); }
+    .tbl { width: 100%; border-collapse: collapse; min-width: 460px; }
+    .tbl th, .tbl td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .tbl thead th { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .tbl td { font-family: "Tilt Neon"; font-size: 1.3rem; }
+    .tbl td.r { color: var(--red); text-shadow: 0 0 8px var(--red); }
+    .tbl td.a { color: var(--amber); text-shadow: 0 0 8px var(--amber); }
+    .tbl td.g { color: var(--green); text-shadow: 0 0 8px var(--green); }
+    .tbl tr.new { background: rgba(57,255,154,.05); }
+    .ck { list-style: none; padding: 0 !important; }
+    code { font-size: .9em; color: var(--cyan); }
+
     @media (min-width: 760px) {
       :root { --pad: 32px; }
       body { font-size: 1.125rem; }
@@ -172,220 +187,219 @@
 
     <header class="sign">
       <p class="open glow-pink flicker" aria-label="Site audit">AUDIT</p>
-      <p class="sub neon glow-cyan flicker-slow">where the bookings are leaking</p>
-      <p class="meta">A review of <b>keganwitzki.com</b>, <b>@keganwitzki</b> on Instagram and his <b>Linktree</b>, done December 2026 from the point of view of a Las Vegas talent buyer.</p>
+      <p class="sub neon glow-cyan flicker-slow">search · speed · AI · access</p>
+      <p class="meta">A technical review of <b>keganwitzki.com</b> (Weebly / Square Online behind Cloudflare), crawled 4–5 December 2026. Measured with Google Lighthouse (mobile) plus manual checks of search, AI-assistant and accessibility signals.</p>
     </header>
 
     <!-- ===== Scoreboard ===== -->
     <div class="frame">
       <div class="score">
-        <div class="gauge" role="img" aria-label="Overall score 32 out of 100">
+        <div class="gauge" role="img" aria-label="Current site overall score 52 out of 100">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
             <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#ff2d78" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>
           </svg>
-          <div class="num"><b class="glow-pink">32</b><span>out of 100</span></div>
+          <div class="num"><b class="glow-pink">52</b><span>out of 100</span></div>
         </div>
         <div>
           <h2 class="glow-cyan" style="font-size:clamp(1.6rem,6vw,2.4rem)">Current site scorecard</h2>
           <ul class="bars">
-            <li><div class="row"><span>Booking conversion</span><span>2/10</span></div><div class="track"><div class="fill r" data-w="20"></div></div></li>
-            <li><div class="row"><span>SEO &amp; link previews</span><span>2/10</span></div><div class="track"><div class="fill r" data-w="20"></div></div></li>
-            <li><div class="row"><span>Content freshness</span><span>3/10</span></div><div class="track"><div class="fill r" data-w="30"></div></div></li>
-            <li><div class="row"><span>Social → site funnel</span><span>3/10</span></div><div class="track"><div class="fill r" data-w="30"></div></div></li>
-            <li><div class="row"><span>Brand &amp; positioning</span><span>4/10</span></div><div class="track"><div class="fill a" data-w="40"></div></div></li>
-            <li><div class="row"><span>Mobile experience</span><span>5/10</span></div><div class="track"><div class="fill a" data-w="50"></div></div></li>
+            <li><div class="row"><span>Performance (Lighthouse)</span><span>68</span></div><div class="track"><div class="fill a" data-w="68"></div></div></li>
+            <li><div class="row"><span>Accessibility (Lighthouse)</span><span>87</span></div><div class="track"><div class="fill a" data-w="87"></div></div></li>
+            <li><div class="row"><span>Best practices (Lighthouse)</span><span>58</span></div><div class="track"><div class="fill r" data-w="58"></div></div></li>
+            <li><div class="row"><span>Search &amp; entity checks</span><span>33</span></div><div class="track"><div class="fill r" data-w="33"></div></div></li>
+            <li><div class="row"><span>AI-assistant visibility</span><span>13</span></div><div class="track"><div class="fill r" data-w="13"></div></div></li>
           </ul>
-          <p class="note">These scores are our judgment, based on what we found, and they rate his web presence only, not his work. A Las Vegas buyer can't tell from the current site what Kegan does, that he's local, or how to book him.</p>
+          <p class="note">Lighthouse scores are the average of Home, Gallery/Media and Resume on mobile. The two checklist scores are the share of checks passed (4 of 12 and 1 of 8, listed below). The overall number is the plain average of all five. This rates the website only.</p>
         </div>
       </div>
     </div>
 
+    <!-- ===== Lighthouse table ===== -->
+    <section aria-labelledby="lh-title">
+      <h2 id="lh-title" class="glow-cyan">Lighthouse, before and after</h2>
+      <p class="intro">Mobile run, simulated slow 4G. Old site pages vs the rebuilt pages.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th scope="col">Page</th><th scope="col">Perf.</th><th scope="col">Access.</th><th scope="col">Best pr.</th><th scope="col">SEO</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Old · Home</th><td class="a">66</td><td class="a">92</td><td class="r">58</td><td class="g">100</td></tr>
+            <tr><th scope="row">Old · Gallery / Media</th><td class="r">56</td><td class="r">79</td><td class="r">58</td><td class="a">83</td></tr>
+            <tr><th scope="row">Old · Resume</th><td class="a">82</td><td class="a">91</td><td class="r">58</td><td class="a">92</td></tr>
+            <tr class="new"><th scope="row">New · Home</th><td class="NPH">NPH</td><td class="NAH">NAH</td><td class="g">100</td><td class="g">100</td></tr>
+            <tr class="new"><th scope="row">New · Press kit</th><td class="NPE">NPE</td><td class="NAE">NAE</td><td class="g">100</td><td class="g">100</td></tr>
+            <tr class="new"><th scope="row">New · Résumé</th><td class="NPR">NPR</td><td class="NAR">NAR</td><td class="g">100</td><td class="g">100</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Old Home: first paint 4.1 s, largest paint 5.0 s, 727 KiB, 3 s of render-blocking files. Old Gallery: largest paint 6.7 s, 4.2 MB. Lighthouse's SEO score only checks basics, so a 100 there still hides the problems below.</p>
+    </section>
+
     <!-- ===== Findings ===== -->
     <section aria-labelledby="f-title">
-      <h2 id="f-title" class="glow-pink">Missed opportunities</h2>
-      <p class="intro">Each light marks a leak. Red ones cost bookings today. Amber ones chip away at trust. Violet ones are new money left on the table.</p>
+      <h2 id="f-title" class="glow-pink">What we found</h2>
+      <p class="intro">Red is blocking results today. Amber is costing speed or reach. Violet is upside that isn't being used yet.</p>
       <ul class="legend">
         <li><span class="dot r"></span>Critical</li>
         <li><span class="dot a"></span>Fix soon</li>
-        <li><span class="dot v"></span>Growth</li>
+        <li><span class="dot v"></span>Opportunity</li>
       </ul>
 
+      <h3 class="cat glow-amber">AI tools &amp; assistants</h3>
       <div class="findings">
         <article class="finding r">
           <span class="tag">Critical</span>
-          <h3>There's no "Book me" anywhere</h3>
+          <h3>AI crawlers are turned away at the door</h3>
           <dl>
-            <div><dt>Found</dt><dd>The menu is Home / Gallery / Writing / Resume / Contact. The contact page just says <q>Feel free to leave a message</q> with name, email and comment fields. Nothing asks for an event type, date or venue, and no page has a booking button.</dd></div>
-            <div><dt>Why it hurts</dt><dd>Event planners and casting teams skim for about 10 seconds. If they can't find "book" they move on to the next act on GigSalad.</dd></div>
+            <div><dt>Found</dt><dd>Cloudflare blocks <b>ClaudeBot</b> outright (<q>Sorry, you have been blocked</q>) and serves a <q>Just a moment…</q> challenge (HTTP 403/429) to <b>GPTBot</b>, <b>PerplexityBot</b>, <b>Google-Extended</b> and Facebook's link-preview bot, even on robots.txt and sitemap.xml.</dd></div>
+            <div><dt>Why it matters</dt><dd>When someone asks ChatGPT, Claude, Perplexity or Google's AI "who's a comedic actor in Las Vegas?", those tools can only cite pages they can read. Right now they can't read his.</dd></div>
           </dl>
-          <span class="fixed">✓ Fixed: "Book Kegan" in the hero, a floating Book button on phones, and a booking form with event type, date and venue</span>
+          <span class="fixed">✓ New site: robots.txt explicitly welcomes the major AI crawlers. To do: relax Bot Fight Mode when DNS moves</span>
         </article>
-
         <article class="finding r">
           <span class="tag">Critical</span>
-          <h3>The Linktree skips the website</h3>
+          <h3>No machine-readable identity</h3>
           <dl>
-            <div><dt>Found</dt><dd>linktr.ee/keganwitzki has just two links: the <i>SOS Humanity</i> album and the podcast. There's no website, no reel and no booking link, and the Instagram bio only links to the Linktree.</dd></div>
-            <div><dt>Why it hurts</dt><dd>Instagram is where he's most active, and there's no path from a viral reel to a paid gig. Every profile visit dead-ends at a podcast.</dd></div>
+            <div><dt>Found</dt><dd>No JSON-LD structured data on any page, no <code>sameAs</code> links tying the site to IMDb, Spotify or Instagram, and no llms.txt.</dd></div>
+            <div><dt>Why it matters</dt><dd>Search engines and AI models build an "entity" for a person from these signals. Without them, the site is just text that might be about someone named Kegan.</dd></div>
           </dl>
-          <span class="todo">To do: add "Book Kegan for your event" at the top, then Website, Reel, Album, Podcast</span>
+          <span class="fixed">✓ New site: Person + ProfilePage schema with sameAs links, and an llms.txt summary for AI tools</span>
         </article>
+        <article class="finding a">
+          <span class="tag">Fix soon</span>
+          <h3>His credits are locked inside images</h3>
+          <dl>
+            <div><dt>Found</dt><dd>Both résumés (acting and writing) are JPG/PNG uploads, alt text <q>Picture</q>. Cirque du Soleil, LAMDA, Second City and every role exist only as pixels.</dd></div>
+            <div><dt>Why it matters</dt><dd>Neither Google nor AI tools nor screen readers can read them, so his strongest keywords never get indexed.</dd></div>
+          </dl>
+          <span class="fixed">✓ New site: full résumé as real text, plus a printable version</span>
+        </article>
+      </div>
 
+      <h3 class="cat glow-cyan">Search (SEO)</h3>
+      <div class="findings">
         <article class="finding r">
           <span class="tag">Critical</span>
-          <h3>Three different "Kegans"</h3>
+          <h3>Page title "Home", no H1, blank share card</h3>
           <dl>
-            <div><dt>Found</dt><dd>The website says <q>a comedian from Chicago</q>. Instagram says <q>Immersive Performance | EDM Satirist</q>. The resume reads as a legit stage actor. The immersive and nightlife work all over his Instagram (living art, LED walkabouts, cabaret, body paint) doesn't appear on the website at all.</dd></div>
-            <div><dt>Why it hurts</dt><dd>Buyers book what they can picture. "All-encompassing Las Vegas entertainer" has to be said out loud and shown, the same way on every platform.</dd></div>
+            <div><dt>Found</dt><dd>The home page title is <q>Home</q>. No page has an H1 (his name is an H2). There's no canonical tag. The share image is Weebly's blank placeholder, so texted links show no photo.</dd></div>
+            <div><dt>Why it matters</dt><dd>Title and H1 are the strongest on-page ranking signals. "Kegan Witzki Las Vegas actor" should own page one; a title of "Home" doesn't help.</dd></div>
           </dl>
-          <span class="fixed">✓ Fixed: one headline, "Las Vegas entertainer: actor · comedian · immersive · musician · writer," plus six bookable service lanes</span>
+          <span class="fixed">✓ New site: descriptive titles, one H1 per page, canonical tags, real Open Graph images</span>
         </article>
+        <article class="finding a">
+          <span class="tag">Fix soon</span>
+          <h3>Missing descriptions and alt text</h3>
+          <dl>
+            <div><dt>Found</dt><dd>Gallery/Media, Writing, Resume and Contact have no meta description. Home's reads <q>Welcome to the website of Kegan Witzki! … Come on in!</q> Gallery photos have empty alt text.</dd></div>
+            <div><dt>Why it matters</dt><dd>Google writes its own snippet when there isn't one, and image search can't place any of his photos.</dd></div>
+          </dl>
+          <span class="fixed">✓ New site: unique descriptions on every page, descriptive alt on every image</span>
+        </article>
+        <article class="finding v">
+          <span class="tag">Opportunity</span>
+          <h3>No Search Console, no off-site profiles</h3>
+          <dl>
+            <div><dt>Found</dt><dd>We couldn't confirm a Google Search Console property. IMDb exists but nothing links to it, and there's no Wikidata entry to anchor a knowledge panel.</dd></div>
+            <div><dt>Opportunity</dt><dd>Verify Search Console and submit the sitemap. Link IMDb ↔ site both ways. A Wikidata item with his credits is a strong knowledge-panel and AI-citation signal.</dd></div>
+          </dl>
+          <span class="todo">To do: Search Console + sitemap in week 1</span>
+        </article>
+      </div>
 
+      <h3 class="cat glow-pink">Performance</h3>
+      <div class="findings">
         <article class="finding r">
           <span class="tag">Critical</span>
-          <h3>Sharing the link shows a blank card</h3>
+          <h3>5–7 second load on phones</h3>
           <dl>
-            <div><dt>Found</dt><dd>The page title is literally <q>Home</q>. The meta description is <q>Welcome to the website of Kegan Witzki! … Come on in!</q> The share image (og:image) is Weebly's <i>blank placeholder</i>. There's no structured data, and the keyword list is "Kegan, Witzki, Dr. Folklore."</dd></div>
-            <div><dt>Why it hurts</dt><dd>When a producer texts the link to a colleague, the preview has no photo and no pitch. Google gets no signal that he's a Las Vegas performer.</dd></div>
+            <div><dt>Found</dt><dd>Largest paint 5.0 s on Home and 6.7 s on Gallery/Media (4.2 MB, 8 YouTube players and Spotify all loading up front). 197 KiB of unused JavaScript, including jQuery 1.8.3 from 2012.</dd></div>
+            <div><dt>Why it matters</dt><dd>Google's "good" bar is 2.5 s. Slow pages rank lower and lose mobile visitors before anything appears.</dd></div>
           </dl>
-          <span class="fixed">✓ Fixed: keyword-rich title and description, a share image, and Person schema linked to IMDb, Spotify, Instagram and the rest</span>
+          <span class="fixed">✓ New site: compressed images, lazy loading, videos load only on tap</span>
         </article>
-
         <article class="finding a">
           <span class="tag">Fix soon</span>
-          <h3>The news is out of date</h3>
+          <h3>Best practices: 58 on every page</h3>
           <dl>
-            <div><dt>Found</dt><dd>The home page "NEWS" still says <q>He will star in "Thunder Bulge" at the V Theater this April</q> and <q>"SOS Humanity: The Album" will be released this year</q>. The footer reads © 2025. The headline video is titled <q>DEMO REEL 2019</q>, and the downloadable PDF CV is from <i>June 2019</i>.</dd></div>
-            <div><dt>Why it hurts</dt><dd>Out-of-date news reads as "not working right now," which is the opposite of a booked-and-busy Vegas act.</dd></div>
+            <div><dt>Found</dt><dd>Deprecated browser APIs, third-party cookies from the platform's tracker, and console errors flagged by Chrome.</dd></div>
+            <div><dt>Why it matters</dt><dd>These are platform-level and can't be fixed from inside Weebly. Chrome is phasing out third-party cookies entirely.</dd></div>
           </dl>
-          <span class="todo">To do: cut a 60-second 2026 sizzle reel (Mad Apple, Scream'd, immersive clips from Instagram)</span>
+          <span class="fixed">✓ New site: 100. Plain static pages, no trackers</span>
         </article>
+      </div>
 
+      <h3 class="cat glow-violet">Accessibility</h3>
+      <div class="findings">
         <article class="finding a">
           <span class="tag">Fix soon</span>
-          <h3>The resume is a photo of a page</h3>
+          <h3>Contrast, labels and unnamed links</h3>
           <dl>
-            <div><dt>Found</dt><dd>Both resumes (acting and writing) are uploaded as JPG/PNG images. On a phone the text is tiny and needs pinch-zoom. Google can't read it, and neither can screen readers.</dd></div>
-            <div><dt>Why it hurts</dt><dd>Credits like <i>Cirque du Soleil</i>, <i>LAMDA</i> and <i>Second City</i> are his best search terms, and right now they're invisible to search.</dd></div>
+            <div><dt>Found</dt><dd>Low-contrast text on every page. On Gallery/Media: embedded players without titles, images without alt text and icon links without names (score 79).</dd></div>
+            <div><dt>Why it matters</dt><dd>Screen-reader users hear "link, link, frame". These same fixes also help search engines understand the page.</dd></div>
           </dl>
-          <span class="fixed">✓ Fixed: credits rebuilt as real text, plus a printable résumé page with his 2026 AREA15 work added</span>
+          <span class="fixed">✓ New site: AA contrast, labelled form, named icon links, keyboard-friendly menu (Esc closes)</span>
         </article>
-
-        <article class="finding a">
-          <span class="tag">Fix soon</span>
-          <h3>Bot wall at the door</h3>
-          <dl>
-            <div><dt>Found</dt><dd>During our crawl the site served Cloudflare's <q>Performing security verification</q> challenge and rate-limited image requests (HTTP 429).</dd></div>
-            <div><dt>Why it hurts</dt><dd>Link-preview bots (iMessage, Slack, casting platforms) and some crawlers may get the challenge page instead of the site. The settings are worth checking.</dd></div>
-          </dl>
-          <span class="todo">To do: in Cloudflare, lower Bot Fight Mode and allow verified bots</span>
-        </article>
-
-        <article class="finding a">
-          <span class="tag">Fix soon</span>
-          <h3>A heavy, unlabeled media page</h3>
-          <dl>
-            <div><dt>Found</dt><dd>The gallery loads 8 full YouTube players and a Spotify player all at once, with only loose labels. One placeholder says <q>Currently making compilation of all playable instruments</q>.</dd></div>
-            <div><dt>Why it hurts</dt><dd>It's slow on cellular data, and buyers can't tell which clip shows the skill they're hiring for.</dd></div>
-          </dl>
-          <span class="fixed">✓ Fixed: a titled video gallery that plays in a pop-up; nothing loads until you press play</span>
-        </article>
-
-        <article class="finding a">
-          <span class="tag">Fix soon</span>
-          <h3>Typos and mismatched credits</h3>
-          <dl>
-            <div><dt>Found</dt><dd><q>it's production company</q> should be "its." <q>Replace Sugar with With Beneficial Addictive's</q> has a doubled word. The bio says <q>General Manager</q> and <q>Everyone Else</q>, but the resume says <q>Birdie the Manager</q> and <q>Everybody Else</q>.</dd></div>
-            <div><dt>Why it hurts</dt><dd>Small things, but casting directors notice when credits don't match.</dd></div>
-          </dl>
-          <span class="fixed">✓ Fixed: copy cleaned up and credits matched to the resume</span>
-        </article>
-
         <article class="finding v">
-          <span class="tag">Growth</span>
-          <h3>No social proof</h3>
+          <span class="tag">Opportunity</span>
+          <h3>Captions on video</h3>
           <dl>
-            <div><dt>Found</dt><dd>No press quotes, reviews, testimonials or venue logos, even though he has Cirque du Soleil, New York-New York, Majestic Rep and an award-winning podcast to point to.</dd></div>
-            <div><dt>Opportunity</dt><dd>Collect 3 to 5 quotes from directors, producers and castmates, plus press for <i>Scream'd</i>. Add a venues logo bar under the hero.</dd></div>
+            <div><dt>Found</dt><dd>We couldn't confirm corrected captions on his YouTube videos.</dd></div>
+            <div><dt>Opportunity</dt><dd>Corrected captions make the reel accessible and give YouTube and Google a full transcript to index.</dd></div>
           </dl>
-          <span class="todo">To do: collect the quotes, then add a press strip under the hero</span>
-        </article>
-
-        <article class="finding v">
-          <span class="tag">Growth</span>
-          <h3>Not listed where Vegas buyers shop</h3>
-          <dl>
-            <div><dt>Found</dt><dd>His IMDb page exists but isn't linked anywhere. We found no GigSalad, The Bash, Backstage or Casting Networks profile, and no Google Business Profile.</dd></div>
-            <div><dt>Opportunity</dt><dd>Corporate planners search "Las Vegas emcee," "immersive performer Las Vegas" and "roaming entertainer." Each listing should link back to the new booking section.</dd></div>
-          </dl>
-          <span class="todo">To do: claim 4 listings in week 2</span>
-        </article>
-
-        <article class="finding v">
-          <span class="tag">Growth</span>
-          <h3>Instagram isn't working as a storefront</h3>
-          <dl>
-            <div><dt>Found</dt><dd>1,340 followers and strong immersive content, but the bio has no "Las Vegas," no "booking" and no contact. The highlight is called <q>Weird Neighbors</q>, and nothing is pinned to show the range.</dd></div>
-            <div><dt>Opportunity</dt><dd>Bio: "Las Vegas entertainer · Cirque du Soleil's Mad Apple · Immersive / comedy / music · Book ↓". Pin three posts (sizzle, immersive, music). Add highlights for Book, Reel, Credits and Press.</dd></div>
-          </dl>
-          <span class="todo">To do: a 15-minute profile refresh</span>
-        </article>
-
-        <article class="finding v">
-          <span class="tag">Growth</span>
-          <h3>No packages, EPK or email list</h3>
-          <dl>
-            <div><dt>Found</dt><dd>There's no one-page EPK or tech rider for planners, no packaged offers (such as "Roaming character, 2 × 45 min" or "Emcee + custom song"), and no email signup for <i>SOS Humanity</i> fans.</dd></div>
-            <div><dt>Opportunity</dt><dd>Packages make pricing easy to say yes to. An email list turns podcast listeners into show audiences.</dd></div>
-          </dl>
-          <span class="todo">To do: 3 packages and an EPK PDF</span>
+          <span class="todo">To do: upload corrected captions for the reel</span>
         </article>
       </div>
     </section>
 
-    <!-- ===== Funnel ===== -->
-    <section aria-labelledby="funnel-title">
-      <h2 id="funnel-title" class="glow-violet">How a buyer gets lost today</h2>
-      <p class="intro">We followed the path a talent buyer takes from Instagram to a booking.</p>
-      <ol class="funnel">
-        <li><div><b>Sees a reel on Instagram</b><span>Great immersive content, but the bio doesn't say Vegas or bookable. <span class="leak">Leak.</span></span></div></li>
-        <li><div><b>Taps the bio link</b><span>Lands on a Linktree with only the album and the podcast. <span class="leak">Big leak.</span></span></div></li>
-        <li><div><b>Googles his name, finds the site</b><span>A bot check, then a page titled "Home" with a 2019 reel. <span class="leak">Leak.</span></span></div></li>
-        <li><div><b>Tries to book</b><span>A generic comment form with no date, no event type and no response time. <span class="leak">Drop-off.</span></span></div></li>
-      </ol>
+    <!-- ===== Checklists ===== -->
+    <section aria-labelledby="ck-title">
+      <h2 id="ck-title" class="glow-violet">The checklists</h2>
+      <p class="intro">How the two non-Lighthouse scores were counted. ✗ = old site fails, ✓ = old site passes. Everything is passed by the new site except where noted.</p>
+      <div class="plan">
+        <div class="week">
+          <h3 class="glow-cyan">Search &amp; entity · 4/12</h3>
+          <ul class="ck">
+            <li>✗ Descriptive page title</li><li>✗ Meta description on every page</li><li>✗ One H1 per page</li><li>✗ Canonical tags</li><li>✗ Person structured data</li><li>✗ Real share image</li><li>✗ Image alt text</li><li>✗ Credits as text</li><li>✓ robots.txt</li><li>✓ XML sitemap</li><li>✓ HTTPS</li><li>✓ Mobile viewport</li>
+          </ul>
+        </div>
+        <div class="week">
+          <h3 class="glow-amber">AI-assistant visibility · 1/8</h3>
+          <ul class="ck">
+            <li>✗ GPTBot can read the site</li><li>✗ ClaudeBot can read the site</li><li>✗ PerplexityBot can read the site</li><li>✗ Google-Extended can read the site</li><li>✗ llms.txt</li><li>✗ Structured data with sameAs</li><li>✗ Credits in crawlable text</li><li>✓ Plain-text bio on the home page</li>
+          </ul>
+          <p class="note">The four crawler checks pass once the domain points to the new site or Cloudflare's bot rules are relaxed.</p>
+        </div>
+      </div>
     </section>
 
     <!-- ===== Plan ===== -->
     <section aria-labelledby="plan-title">
-      <h2 id="plan-title" class="glow-amber">The 30-day light-up plan</h2>
-      <p class="intro">In order of booking impact. Week 1 is mostly done the moment the new site goes live.</p>
+      <h2 id="plan-title" class="glow-amber">Launch checklist</h2>
+      <p class="intro">Most of this is done in the new build. What's left needs his accounts.</p>
       <div class="plan">
         <div class="week">
-          <h3 class="glow-pink">Week 1: Go live</h3>
+          <h3 class="glow-pink">Go live</h3>
           <ul>
-            <li>Launch the new site (built and ready)</li>
-            <li>Point keganwitzki.com at it and relax the Cloudflare bot settings</li>
-            <li>Rebuild the Linktree: Book → Site → Reel → Album → Pod</li>
-            <li>Rewrite the Instagram bio, pin 3 posts, add highlights</li>
+            <li>Point keganwitzki.com at the new site (GitHub Pages)</li>
+            <li>In Cloudflare: turn off Bot Fight Mode, allow verified bots and AI crawlers</li>
+            <li>Add redirect pages for the old Weebly URLs so existing links still land</li>
           </ul>
         </div>
         <div class="week">
-          <h3 class="glow-cyan">Week 2: Get found</h3>
+          <h3 class="glow-cyan">Get indexed</h3>
           <ul>
-            <li>Set up GigSalad, The Bash, Backstage and a Google Business Profile</li>
-            <li>Link IMDb and clean up its credits</li>
-            <li>Ask 5 directors and producers for quotes</li>
-            <li>Connect the booking form to Formspree or Netlify Forms</li>
+            <li>Verify Google Search Console and Bing Webmaster Tools; submit the sitemap</li>
+            <li>Link the site from IMDb, Instagram and Linktree</li>
+            <li>Create a Wikidata item with credits and sameAs links</li>
           </ul>
         </div>
         <div class="week">
-          <h3 class="glow-violet">Weeks 3–4: Sell the show</h3>
+          <h3 class="glow-violet">Keep it fresh</h3>
           <ul>
-            <li>Cut a 60-second 2026 sizzle reel to replace the 2019 one</li>
-            <li>Publish 3 packages and a one-page EPK PDF</li>
-            <li>Add an email signup for show and podcast news</li>
-            <li>Post a "now booking for the holidays and conventions" reel</li>
+            <li>Update "Latest" monthly: fresh dates help search and AI answers</li>
+            <li>Add corrected captions to the reel</li>
+            <li>Re-run this audit 30 days after launch</li>
           </ul>
         </div>
       </div>
@@ -395,14 +409,14 @@
       <p class="neon glow-pink flicker" style="font-size:clamp(1.8rem,7vw,3rem);margin:0 0 22px">the fix is lit</p>
       <a class="big" href="index.html">See the new site →</a>
     </div>
-    <footer>Audit prepared by The Creatorie for Kegan Witzki · December 2026 · Based on public pages crawled on 4 Dec 2026.</footer>
+    <footer>Audit prepared by The Creatorie for Kegan Witzki · December 2026 · Lighthouse 13, mobile. Public pages crawled 4–5 Dec 2026.</footer>
   </div>
 
   <script>
     // Light up the bars and the gauge when they scroll into view
     const run = () => {
       document.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%');
-      document.getElementById('ring').style.strokeDashoffset = 314.16 * (1 - .32);
+      document.getElementById('ring').style.strokeDashoffset = 314.16 * (1 - .52);
     };
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { run(); io.disconnect(); } }, { threshold: .2 });

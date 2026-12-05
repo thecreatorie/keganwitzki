@@ -99,3 +99,28 @@
     var year = document.getElementById('year');
     if (year) { year.textContent = new Date().getFullYear(); }
 })(jQuery);
+
+/* EPK: copy a bio to the clipboard */
+document.querySelectorAll('.kw-copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy'));
+        if (!el) { return; }
+        var text = Array.prototype.map.call(el.matches('p') ? [el] : el.querySelectorAll('p'), function (p) {
+            return p.textContent.replace(/\s+/g, ' ').trim();
+        }).join('\n\n');
+        var done = function () {
+            btn.textContent = 'Copied'; btn.classList.add('done');
+            setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 2000);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) { /* user can select manually */ }
+            document.body.removeChild(ta);
+        }
+    });
+});
