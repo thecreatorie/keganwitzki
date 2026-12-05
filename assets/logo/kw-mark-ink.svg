@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Kegan Witzki monogram badge</title>
+  <defs><path id="c" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+  <circle cx="100" cy="100" r="99" fill="#fff"/>
+  <text font-family="Syne, Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="1" fill="#18191d"><textPath href="#c" textLength="474" lengthAdjust="spacing">LAS VEGAS ✦ ACTOR ✦ COMEDIAN ✦ PERFORMER ✦</textPath></text>
+  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 74 V126 M68 104 L90 74 M77 96 L92 126" stroke="#18191d"/>
+    <path d="M98 74 L107 126 L116 92 L125 126 L134 74" stroke="#868a9b"/>
+  </g>
+</svg>

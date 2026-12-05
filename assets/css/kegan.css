@@ -1,0 +1,402 @@
+/* ==========================================================
+   Kegan Witzki: additions on top of the Nils light template
+   (nils/css/style.css). Keep template look; add brand bits,
+   readability and mobile fixes.
+   ========================================================== */
+
+:root {
+    --ink: #18191d;
+    --grey: #868a9b;
+    --text: #5c6070;   /* darker than template grey for readable body text */
+    --paper: #F4F5F7;
+}
+
+/* Readability: template grey (#868a9b) is too light for body copy */
+body { color: var(--text); }
+p { color: var(--text); }
+a { color: var(--ink); }
+.testimonials .item p,
+.homepage-blog .content .date h6,
+.header-view-on-mobile p { color: var(--text); }
+
+/* ---------- Logo (Nils-style wordmark + outlined sparkle) ---------- */
+.kw-logo {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 4px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: .02em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.kw-logo:hover { color: var(--ink); }
+.kw-logo-thin {
+    font-weight: 400;
+    color: var(--grey);
+    margin-left: .28em;
+}
+.kw-logo-spark {
+    width: 20px;
+    height: 20px;
+    margin-top: -6px;
+    fill: none;
+    stroke: var(--grey);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    transform: rotate(12deg);
+}
+@media (max-width: 420px) {
+    .kw-logo { font-size: 21px; }
+    .kw-logo-spark { width: 16px; height: 16px; }
+}
+
+/* ---------- Hero ---------- */
+.header-view-on-mobile h1,
+.header-not-view-on-mobile h1 { letter-spacing: -.01em; }
+.header-img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; }
+@media (min-width: 991px) {
+    .header-img { aspect-ratio: 1 / 1; }
+}
+
+/* Spinning logo badge on the hero photo */
+.kw-badge {
+    position: absolute;
+    right: -6px;
+    bottom: 6%;
+    width: 150px;
+    height: 150px;
+    z-index: 5;
+    pointer-events: none;
+}
+.kw-badge svg { width: 100%; height: 100%; overflow: visible; }
+.kw-badge-bg { fill: #fff; }
+.kw-badge text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    fill: var(--ink);
+}
+.kw-badge-spin {
+    transform-origin: 100px 100px;
+    animation: kw-spin 18s linear infinite;
+}
+.kw-badge-mark path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.kw-badge-mark .kw-w { stroke: var(--grey); }
+@keyframes kw-spin { to { transform: rotate(360deg); } }
+
+.kw-hero-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.kw-hero-btns .btn-link { margin: 0; }
+
+@media (max-width: 767px) {
+    .header-view-on-mobile h1 { font-size: 42px; }
+    .header-view-on-mobile h6 { font-size: 13px; letter-spacing: 1.5px; line-height: 1.6em; }
+    .header-cont-text p { font-size: 17px; line-height: 1.6em; }
+    .kw-badge { width: 112px; height: 112px; right: 0; bottom: 4%; }
+}
+@media (min-width: 991px) {
+    /* the photo floats at 60% width, square, 40px from the top */
+    .kw-badge {
+        right: auto;
+        bottom: auto;
+        top: 0;
+        left: calc(60% - 150px);
+        margin-top: calc(40px + 60% - 230px);
+        width: 170px;
+        height: 170px;
+    }
+}
+
+/* ---------- Section headings (h2 styled like the template's section h1) ---------- */
+.section-padding h2.kw-h1 {
+    font-size: 60px;
+    line-height: 1.2em;
+    font-weight: 700;
+    margin-bottom: 0;
+    color: var(--ink);
+}
+@media (max-width: 767px) {
+    .section-padding h2.kw-h1 { font-size: 40px; }
+    .section-padding { padding: 80px 0; }
+    .section-padding.pt-0 { padding-top: 0; }
+}
+.section-padding h6 { color: var(--grey); }
+
+/* ---------- Services cards: whole card is a link ---------- */
+.services .item a { display: block; color: inherit; }
+.services .item p { color: var(--text); }
+
+/* ---------- Skill bars: one animation driven by --w ---------- */
+.kw-fill {
+    width: var(--w);
+    background-color: var(--grey);
+    border-radius: 10px;
+    animation: kw-bar 2s ease-out;
+}
+@keyframes kw-bar { from { width: 0; } to { width: var(--w); } }
+
+.kw-facts {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+.kw-facts li {
+    background: #fff;
+    padding: 16px 10px;
+    text-align: center;
+}
+.kw-facts b {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+}
+.kw-facts span { font-size: 14px; color: var(--text); }
+@media (max-width: 575px) {
+    .kw-facts { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Gallery: even crops for mixed portrait/landscape photos ---------- */
+.portfolio .wrapper-img { aspect-ratio: 4 / 5; overflow: hidden; }
+.portfolio .wrapper-img img { height: 100%; object-fit: cover; }
+.portfolio .title-block h4 { color: #fff; }
+.portfolio .title-block p { color: rgba(255,255,255,.8); }
+/* Touch screens have no hover, so show captions under the photo */
+@media (hover: none) {
+    .portfolio .img-block .title-block {
+        position: static;
+        opacity: 1;
+        transform: none;
+        padding: 14px 0 0;
+        text-align: left;
+    }
+    .portfolio .title-block h4 { color: var(--ink); font-size: 20px; margin: 0; }
+    .portfolio .title-block p { color: var(--text); margin: 0; }
+    .portfolio .img-block:hover img { opacity: 1; }
+    .portfolio .img-block:hover .wrapper-img { transform: none; }
+}
+
+/* ---------- Videos ---------- */
+.vid-area .vid-icon { aspect-ratio: 16 / 9; background: var(--ink); }
+.vid-area .vid-icon > img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.vid-area .video-gallery-button { position: absolute; inset: 0; float: none; margin: 0; }
+.vid-area .video-gallery-polygon { right: 14px; bottom: 14px; }
+.kw-vid-meta { padding-top: 12px; }
+.kw-vid-meta h5 { font-size: 20px; color: var(--ink); margin: 0; }
+.kw-vid-meta p { font-size: 14px; margin: 0; }
+@media (max-width: 575px) {
+    .kw-vid-meta h5 { font-size: 16px; }
+    .vid-area .video-gallery-polygon { padding: 11px 10px 11px 12px; right: 10px; bottom: 10px; }
+}
+
+/* ---------- Latest work rows ---------- */
+.homepage-blog .content .date h3 {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0;
+    line-height: 1em;
+}
+.kw-news-img { aspect-ratio: 4 / 3; }
+.kw-news-img a, .kw-news-img img { display: block; height: 100%; }
+.kw-news-img img { object-fit: cover; object-position: center 25%; }
+.kw-spotify iframe {
+    width: 100%;
+    height: 380px;
+    border: 0;
+    border-radius: 12px;
+    display: block;
+}
+@media (max-width: 767px) {
+    .homepage-blog .content { padding: 0; margin-top: 24px; }
+    .homepage-blog .content .date h3 { font-size: 36px; }
+    .homepage-blog .content .cont h5 { font-size: 22px; }
+    .homepage-blog .row.mb-30 { margin-bottom: 60px !important; }
+}
+
+/* ---------- Work together band ---------- */
+.kw-dim { position: relative; }
+.kw-dim::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(24, 25, 29, .72);
+}
+.kw-dim > .container { position: relative; }
+.kw-stage {
+    display: block;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+.testimonials .item .info .kw-cont { margin-left: 0; }
+
+/* Venue names in the dark "clients" band */
+.kw-venue {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.3 !important;
+    color: rgba(255,255,255,.75);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 34px 6px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+}
+
+/* ---------- Booking form ---------- */
+.kw-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0;
+}
+.kw-form input[type="text"],
+.kw-form input[type="email"],
+.kw-form input[type="date"],
+.kw-form select,
+.kw-form textarea {
+    display: block;
+    width: 100%;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;            /* 16px+ stops iOS zooming on focus */
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid rgba(0,0,0,.12);
+    border-radius: 0;
+    padding: 12px 0;
+    margin-bottom: 20px;
+    min-height: 48px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.kw-form select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2318191d' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    padding-right: 24px;
+}
+.kw-form :focus { outline: none; border-color: var(--ink); }
+.kw-form :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.kw-form [aria-invalid="true"] { border-color: #c0392b; }
+.kw-form-status { margin-top: 16px; font-size: 15px; color: var(--ink); }
+.contact .item p a { color: var(--text); }
+
+/* ---------- Footer ---------- */
+.nilsbrown-footer-section a { color: var(--text); }
+.kw-copy { margin: 30px 0 0; font-size: 14px; }
+.kw-copy a { text-decoration: underline; }
+
+/* ---------- Menu: readable on small phones ---------- */
+@media (max-width: 767px) {
+    .nilsbrown-menu .nilsbrown-menu-inner ul li a { font-size: 30px; }
+}
+
+/* ---------- Floating "Book" button on phones ---------- */
+.kw-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 900;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(24,25,29,.25);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity .3s, transform .3s;
+}
+.kw-fab:hover, .kw-fab:focus { color: #fff; }
+.kw-fab.show { opacity: 1; transform: none; pointer-events: auto; }
+@media (min-width: 992px) { .kw-fab { display: none; } }
+
+/* Keyboard focus */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .kw-badge-spin, .transform-banner img, .imago { animation: none !important; }
+    .kw-fill { animation: none; }
+}
+
+/* jQuery-animated scrolling (template menu) fights CSS smooth scrolling */
+html { scroll-behavior: auto !important; }
+.section-padding h6 { font-size: 14px; letter-spacing: 1px; }
+
+/* ---------- Résumé page ---------- */
+.kw-page-title {
+    font-size: 60px;
+    line-height: 1em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0;
+}
+.kw-resume-top { padding-bottom: 60px; }
+.kw-facts-3 { grid-template-columns: repeat(3, 1fr) !important; }
+.kw-left { justify-content: flex-start; }
+.kw-contact-line { font-size: 15px; margin-top: 10px; }
+.kw-contact-line a { color: var(--text); text-decoration: underline; }
+.kw-resume-photo img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 43% 57% 52% 48% / 46% 44% 56% 54%; }
+.resume .block p { color: var(--text); margin-bottom: 0; }
+.resume .block h5 { line-height: 1.4; }
+.kw-new {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--ink);
+    padding: 1px 8px;
+    border-radius: 20px;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+.kw-skill-list { padding-left: 18px; margin: 0; }
+.kw-skill-list li { margin-bottom: 8px; color: var(--text); }
+@media (max-width: 767px) {
+    .kw-page-title { font-size: 40px; }
+    .kw-resume-photo { margin-top: 40px; }
+    .resume .block h5 span { float: none; display: block; padding: 0; border: 0; font-size: 15px; color: var(--ink); font-weight: 600; }
+    .resume .block h4 { font-size: 22px; }
+}
+@media print {
+    .kw-noprint, .nilsbrown-header, .nilsbrown-menu, .cursor, .kw-fab, #preloader, .preloader-bg { display: none !important; }
+    body { background: #fff; font-size: 11pt; }
+    .section-padding { padding: 0 !important; }
+    .wow { visibility: visible !important; animation: none !important; }
+    .kw-page-title { font-size: 30pt; }
+    .resume .block .item { margin-bottom: 10px; break-inside: avoid; }
+    .resume .block h4 { margin-bottom: 10px; font-size: 14pt; }
+    .profile.mb-45 { margin-bottom: 16px !important; }
+    a { text-decoration: none !important; }
+}

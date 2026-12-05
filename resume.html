@@ -1,194 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kegan Witzki | Résumé</title>
-  <meta name="description" content="Résumé for Kegan Witzki, a Las Vegas actor, comedian and immersive performer (AEA). Credits include Cirque du Soleil's Mad Apple, Scream'd, and immersive work at AREA15.">
-  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    /*
-      VOICE: a working actor's résumé, crisp and scannable for casting and talent buyers
-      IDEA: the classic one-page theatre résumé, re-set in the site's brand
-      PICTURE: the KW neon mark and name block as the masthead
-      COLOUR and TYPE: ink on white, one red accent; Syne name, Urbanist text
-      LAYOUT: one column on phones; three-column credit rows from 640px; prints to Letter
-    */
-    :root { --ink: #0c0a12; --red: #e3173f; --muted: #5d576a; --line: #e6e1ea; --paper: #fff; --bg: #f3efe8; }
-    * { box-sizing: border-box; min-width: 0; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 "Urbanist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-    a { color: inherit; }
-    .top { max-width: 860px; margin: 0 auto; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .top a.back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration: none; }
-    .top a.back img { width: 34px; height: 34px; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font: 700 15px "Urbanist", sans-serif; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; }
-    .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
-    :focus-visible { outline: 3px solid #ffb627; outline-offset: 2px; }
-
-    .sheet { max-width: 860px; margin: 0 auto 48px; background: var(--paper); padding: 28px 20px 36px; border-radius: 18px; box-shadow: 0 20px 50px rgba(12, 10, 18, .08); }
-    header.mast { display: grid; gap: 14px; justify-items: center; text-align: center; padding-bottom: 20px; border-bottom: 3px solid var(--ink); }
-    .mast img { width: 68px; height: 68px; }
-    h1 { font: 800 clamp(2.3rem, 10vw, 3.6rem)/1 "Syne", sans-serif; margin: 0; letter-spacing: -.01em; text-transform: uppercase; }
-    .tagline { margin: 0; font-weight: 700; color: var(--red); }
-    .contact { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-weight: 600; }
-    .contact a { text-decoration: none; }
-    .specs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; color: var(--muted); font-weight: 600; font-size: 15px; }
-    .specs b { color: var(--ink); }
-
-    section { margin-top: 26px; }
-    h2 { font: 800 1.1rem/1.2 "Syne", sans-serif; text-transform: uppercase; margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-    h2 small { font: 600 13px "Urbanist", sans-serif; color: var(--red); text-transform: none; }
-    .rows { list-style: none; margin: 0; padding: 0; }
-    .rows li { display: grid; gap: 0 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
-    .rows li:last-child { border-bottom: 0; }
-    .rows .t { font-weight: 700; }
-    .rows .r { color: var(--red); font-weight: 600; }
-    .rows .v { color: var(--muted); }
-    .new { display: inline-block; font-size: 13px; font-weight: 800; color: #fff; background: var(--red); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
-    .fn { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
-    .skills { margin: 0; padding-left: 18px; columns: 1; }
-    .skills li { margin: 3px 0; break-inside: avoid; }
-
-    @media (min-width: 640px) {
-      .sheet { padding: 44px 48px 48px; }
-      .rows li { grid-template-columns: 1.3fr 1fr 1.1fr; align-items: baseline; }
-      .skills { columns: 2; column-gap: 32px; }
-    }
-
-    @media print {
-      @page { size: letter; margin: .45in; }
-      body { background: #fff; font-size: 10.5pt; line-height: 1.32; }
-      .top { display: none; }
-      .sheet { box-shadow: none; padding: 0; margin: 0; max-width: none; border-radius: 0; }
-      header.mast { gap: 6px; padding-bottom: 10px; }
-      .mast img { width: 40px; height: 40px; }
-      h1 { font-size: 30pt; }
-      section { margin-top: 11px; }
-      h2 { font-size: 10.5pt; }
-      .rows li { grid-template-columns: 1.3fr 1fr 1.1fr; padding: 2.5px 0; border-bottom: 0; }
-      .skills { columns: 2; }
-      .new { background: none; color: var(--red); padding: 0; border: 1px solid var(--red); }
-      a { text-decoration: none; }
-    }
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Résumé | Kegan Witzki, Las Vegas Actor &amp; Immersive Performer</title>
+    <meta name="description" content="Acting and performance résumé for Kegan Witzki: AREA15 immersive work, Cirque du Soleil's Mad Apple, Scream'd, film, training at LAMDA and Columbia College Chicago, and special skills.">
+    <meta name="theme-color" content="#F4F5F7">
+    <link rel="canonical" href="https://www.keganwitzki.com/resume.html">
+    <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="nils/css/plugins.css">
+    <link rel="stylesheet" href="nils/css/style.css">
+    <link rel="stylesheet" href="assets/css/kegan.css">
 </head>
-<body>
-  <div class="top">
-    <a class="back" href="index.html"><img src="assets/logo/kw-mark.svg" alt="" width="34" height="34">Back to site</a>
-    <div class="actions">
-      <button class="btn" type="button" id="print">Print / save PDF</button>
-      <a class="btn primary" href="index.html#book">Book Kegan</a>
-    </div>
-  </div>
-
-  <main class="sheet">
-    <header class="mast">
-      <img src="assets/logo/kw-mark.svg" alt="" width="68" height="68">
-      <h1>Kegan Witzki</h1>
-      <p class="tagline">Actor · Comedian · Immersive Performer · Musician · AEA</p>
-      <p class="contact">
-        <a href="mailto:kegan.witzki@gmail.com">kegan.witzki@gmail.com</a>
-        <a href="https://www.keganwitzki.com">keganwitzki.com</a>
-        <a href="https://www.instagram.com/keganwitzki/">@keganwitzki</a>
-        <span>Las Vegas, NV</span>
-      </p>
-      <ul class="specs">
-        <li><b>Height</b> 5'11"</li>
-        <li><b>Weight</b> 165 lb</li>
-        <li><b>Voice</b> Baritone-Bass</li>
-        <li><b>Range</b> D2–G4</li>
-      </ul>
+<body class="kw-resume-page">
+    <div class="preloader-bg"></div>
+    <div id="preloader"><div id="preloader-status"><div class="preloader-position loader"> <span></span> </div></div></div>
+    <div class="cursor js-cursor"></div>
+    <nav class="nilsbrown-menu" id="nilsbrown-navbar-spy" aria-label="Main menu">
+        <div class="nilsbrown-menu-inner" id="nilsbrown-navbar">
+            <ul class="list-unstyled">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Hire Me</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#portfolio">Gallery</a></li>
+                <li><a href="index.html#videos">Videos</a></li>
+                <li><a href="index.html#news">Latest</a></li>
+                <li><a href="resume.html">Résumé</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header class="nilsbrown-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-9 col-md-8">
+                    <div class="logo-wrap">
+                        <a href="index.html" class="kw-logo" aria-label="Kegan Witzki, home">
+                            <span aria-hidden="true">KEGAN<span class="kw-logo-thin">WITZKI</span></span><svg class="kw-logo-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24.5 15.5 L38 20 L24.5 24.5 L20 38 L15.5 24.5 L2 20 L15.5 15.5 Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-3 col-md-4 text-right nilsbrown-menu-burger-wrap"> <a href="#" class="nilsbrown-nav-toggle nilsbrown-js-nav-toggle" role="button" aria-label="Open menu" aria-controls="nilsbrown-navbar-spy" aria-expanded="false"><i></i></a> </div>
+            </div>
+        </div>
     </header>
-
-    <section aria-labelledby="h-vegas">
-      <h2 id="h-vegas">Las Vegas Immersive &amp; Live Entertainment <small>2026</small></h2>
-      <ul class="rows">
-        <li><span class="t">Liquid Gold <span class="new">New</span></span><span class="r">Performer</span><span class="v">Oddyssey Noir · AREA15</span></li>
-        <li><span class="t">LED Robot Duo <span class="new">New</span></span><span class="r">Roaming Performer</span><span class="v">AREA15 · Nevada Donor Network event</span></li>
-        <li><span class="t">Living Art: Van Gogh <span class="new">New</span></span><span class="r">Living-Portrait Performer</span><span class="v">Skin City</span></li>
-      </ul>
-      <p class="fn">Immersive work in collaboration with AI Cats Studio. Additional nightlife, cabaret and brand-activation credits available on request.</p>
+    <main>
+    <!-- About -->
+    <section id="about" class="about section-padding pt-0 kw-resume-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="wow" data-splitting>Résumé · AEA</h6>
+                    <h1 class="kw-page-title wow" data-splitting>Kegan Witzki</h1>
+                    <p class="mt-30">Actor, comedian, immersive performer and musician, based in Las Vegas.</p>
+                    <ul class="kw-facts kw-facts-3">
+                        <li><b>5'11"</b><span>Height</span></li>
+                        <li><b>165 lb</b><span>Weight</span></li>
+                        <li><b>D2–G4</b><span>Baritone-Bass</span></li>
+                    </ul>
+                    <div class="btn-wrap kw-hero-btns kw-left mt-45 kw-noprint">
+                        <div class="btn-link"> <a href="index.html#contact">Book Kegan <i class="ti-arrow-right"></i></a> <span class="btn-block color1 animation-bounce"></span> </div>
+                        <div class="btn-link"> <button type="button" id="print">Print / PDF <i class="ti-printer"></i></button> <span class="btn-block color2 animation-bounce"></span> </div>
+                    </div>
+                    <p class="kw-contact-line"><a href="mailto:kegan.witzki@gmail.com">kegan.witzki@gmail.com</a> · <a href="https://www.instagram.com/keganwitzki/">@keganwitzki</a> · keganwitzki.com</p>
+                </div>
+                <div class="col-md-5 offset-md-1 kw-noprint">
+                    <div class="kw-resume-photo"><img src="assets/img/headshot-smile.jpg" width="640" height="800" alt="Headshot of Kegan Witzki"></div>
+                </div>
+            </div>
+        </div>
     </section>
-
-    <section aria-labelledby="h-theatre">
-      <h2 id="h-theatre">Theatre</h2>
-      <ul class="rows">
-        <li><span class="t">Cirque du Soleil's "Mad Apple"</span><span class="r">Birdie, the Manager</span><span class="v">New York-New York Hotel, Las Vegas</span></li>
-        <li><span class="t">Scream'd: An Unauthorized Musical Parody</span><span class="r">Everybody Else (orig.)</span><span class="v">Majestic Repertory Theater</span></li>
-        <li><span class="t">Thunder Bulge</span><span class="r">Miles Long</span><span class="v">V Theater</span></li>
-        <li><span class="t">Arsenic and Old Lace</span><span class="r">Officer O'Hara</span><span class="v">East Lynne Theater Company</span></li>
-        <li><span class="t">Girl</span><span class="r">Mark</span><span class="v">Hudson Guild Theater</span></li>
-        <li><span class="t">Fat Asses: The Musical</span><span class="r">Foster / Roger</span><span class="v">Theater for the New City</span></li>
-        <li><span class="t">Julius Caesar</span><span class="r">Cassius</span><span class="v">LAMDA</span></li>
-        <li><span class="t">Macbeth</span><span class="r">Lady Macbeth</span><span class="v">LAMDA</span></li>
-      </ul>
+    <!-- Resume -->
+    <section id="resume" class="resume section-padding pt-0">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="profile mb-45"><div class="block"><h4>Las Vegas Immersive &amp; Live 2026</h4><div class="item"><h5>Liquid Gold <b class="kw-new">New</b><span>2026</span></h5><p>Performer · Oddyssey Noir, AREA15</p></div><div class="item"><h5>LED Robot Duo <b class="kw-new">New</b><span>2026</span></h5><p>Roaming performer · AREA15, Nevada Donor Network event</p></div><div class="item"><h5>Living Art: Van Gogh <b class="kw-new">New</b><span>2026</span></h5><p>Living-portrait performer · Skin City</p></div><div class="item"><h5>Editorial portrait series <b class="kw-new">New</b><span>2026</span></h5><p>Model · STC Photos</p></div></div></div>
+                    <div class="profile mb-45"><div class="block"><h4>Theatre</h4><div class="item"><h5>Cirque du Soleil's <em>Mad Apple</em><span>Birdie, the Manager</span></h5><p>New York-New York Hotel, Las Vegas</p></div><div class="item"><h5><em>Scream'd: An Unauthorized Musical Parody</em><span>Everybody Else (orig.)</span></h5><p>Majestic Repertory Theater, Las Vegas</p></div><div class="item"><h5><em>Thunder Bulge</em><span>Miles Long</span></h5><p>V Theater, Las Vegas</p></div><div class="item"><h5><em>Arsenic and Old Lace</em><span>Officer O'Hara</span></h5><p>East Lynne Theater Company</p></div><div class="item"><h5><em>Girl</em><span>Mark</span></h5><p>Hudson Guild Theater, NYC</p></div><div class="item"><h5><em>Fat Asses: The Musical</em><span>Foster / Roger</span></h5><p>Theater for the New City, NYC</p></div><div class="item"><h5><em>Julius Caesar</em><span>Cassius</span></h5><p>LAMDA, London</p></div><div class="item"><h5><em>Macbeth</em><span>Lady Macbeth</span></h5><p>LAMDA, London</p></div></div></div>
+                    <div class="profile mb-45"><div class="block"><h4>Film &amp; Web</h4><div class="item"><h5><em>SOS Humanity: Earth's Last Distress Signal</em><span>Lead</span></h5><p>Dir. Kegan Witzki · Award winner</p></div><div class="item"><h5><em>Last Christmas</em><span>Lead</span></h5><p>Dir. Liv Peralta</p></div><div class="item"><h5><em>11/9</em><span>Supporting</span></h5><p>Dir. A.J. Quinn</p></div></div></div>
+                </div>
+                <div class="col-md-5 offset-md-1">
+                    <div class="profile mb-45"><div class="block"><h4>Writer / Performer &amp; Improv</h4><div class="item"><h5><em>SOS Humanity</em> (live)<span>Creator / Performer</span></h5><p>Coop's Cabaret &amp; Hot Spot</p></div><div class="item"><h5>Sketch Cast (original cast)<span>Writer / Performer</span></h5><p>Donny's Skybox Theatre, Chicago</p></div><div class="item"><h5><em>PlayGround Zero</em> · <em>Kidney Swap</em><span>Writer / Performer</span></h5><p>de Maat Studio Theatre</p></div><div class="item"><h5><em>Victoriousness</em><span>Writer / Performer</span></h5><p>Music Improv Theatre, Chicago</p></div><div class="item"><h5>Terrible People<span>Improv</span></h5><p>Chicago Improv Festival</p></div></div></div>
+                    <div class="profile mb-45"><div class="block"><h4>Training</h4><div class="item"><h5>M.A. Classical Acting<span>LAMDA</span></h5><p>London</p></div><div class="item"><h5>B.A. Musical Theatre<span>Columbia College Chicago</span></h5><p>Minor: Stage Combat</p></div><div class="item"><h5>Improv, Sketch &amp; Satire<span>Second City · iO · Annoyance · Magnet</span></h5><p>Chicago / NYC · Second City &amp; iO writing programs</p></div><div class="item"><h5>On-Camera<span>Anthony Meindl · Jason Buyer</span></h5><p>Los Angeles</p></div><div class="item"><h5>Singing<span>Davin Youngs · Brenda Earle Stokes</span></h5><p>Voice</p></div><div class="item"><h5>Clown, Bouffon &amp; LeCoq<span>Eric Davis · Michael Brown</span></h5><p>Physical theatre</p></div></div></div>
+                    <div class="profile mb-45"><div class="block"><h4>Special Skills</h4>
+                        <ul class="kw-skill-list"><li>Immersive and roaming characters; LED and light-up costume work</li><li>Living statue and body-paint performance</li><li>Stage combat: rapier, broadsword, unarmed</li><li>Piano, guitar, mandolin, bass and drums; writes, records and produces music</li><li>Dialects: Great Lakes, RP, Cockney, Southern, Boston, New York</li><li>Certified Vinyasa yoga instructor</li><li>Basic American Sign Language</li><li>Shadow puppets</li></ul>
+                    </div></div>
+                </div>
+            </div>
+        </div>
     </section>
-
-    <section aria-labelledby="h-film">
-      <h2 id="h-film">Film / Web Series</h2>
-      <ul class="rows">
-        <li><span class="t">SOS Humanity: Earth's Last Distress Signal*</span><span class="r">Lead</span><span class="v">Dir. Kegan Witzki</span></li>
-        <li><span class="t">Last Christmas</span><span class="r">Lead</span><span class="v">Dir. Liv Peralta</span></li>
-        <li><span class="t">11/9</span><span class="r">Supporting</span><span class="v">Dir. A.J. Quinn</span></li>
-      </ul>
-      <p class="fn">* Award winner</p>
-    </section>
-
-    <section aria-labelledby="h-wp">
-      <h2 id="h-wp">Writer / Performer &amp; Improv</h2>
-      <ul class="rows">
-        <li><span class="t">SOS Humanity (live)</span><span class="r">Creator / Performer</span><span class="v">Coop's Cabaret &amp; Hot Spot</span></li>
-        <li><span class="t">Sketch Cast (original cast)</span><span class="r">Writer / Performer</span><span class="v">Donny's Skybox Theatre</span></li>
-        <li><span class="t">PlayGround Zero · Kidney Swap</span><span class="r">Writer / Performer</span><span class="v">de Maat Studio Theatre</span></li>
-        <li><span class="t">Victoriousness</span><span class="r">Writer / Performer</span><span class="v">Music Improv Theatre Chicago</span></li>
-        <li><span class="t">Terrible People</span><span class="r">Improv</span><span class="v">Chicago Improv Festival</span></li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="h-print">
-      <h2 id="h-print">Commercial · Print · Voiceover</h2>
-      <ul class="rows">
-        <li><span class="t">Editorial portrait series <span class="new">New</span></span><span class="r">Model</span><span class="v">STC Photos, 2026</span></li>
-        <li><span class="t">Commercial VO and commercial print</span><span class="r">Available on request</span><span class="v">Demo on keganwitzki.com</span></li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="h-train">
-      <h2 id="h-train">Training</h2>
-      <ul class="rows">
-        <li><span class="t">M.A. Classical Acting</span><span class="r">LAMDA</span><span class="v">London</span></li>
-        <li><span class="t">B.A. Musical Theatre</span><span class="r">Columbia College Chicago</span><span class="v">Minor: Stage Combat</span></li>
-        <li><span class="t">Improv · Sketch · Satire · Songwriting</span><span class="r">Second City, iO, Annoyance, Magnet</span><span class="v">Chicago / NYC</span></li>
-        <li><span class="t">On-Camera</span><span class="r">Anthony Meindl, Jason Buyer</span><span class="v">Los Angeles</span></li>
-        <li><span class="t">Singing</span><span class="r">Davin Youngs, Brenda Earle Stokes</span><span class="v">&nbsp;</span></li>
-        <li><span class="t">Clowning, Bouffon &amp; LeCoq</span><span class="r">Eric Davis, Michael Brown</span><span class="v">&nbsp;</span></li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="h-skills">
-      <h2 id="h-skills">Special Skills</h2>
-      <ul class="skills">
-        <li>Immersive and roaming character work; LED and light-up costume performance</li>
-        <li>Living statue and body-paint performance</li>
-        <li>Stage combat (rapier, broadsword, unarmed)</li>
-        <li>Plays piano, guitar, mandolin, bass and drums; writes, records and produces original music</li>
-        <li>Dialects: Great Lakes, RP, Cockney, Southern, Boston, New York</li>
-        <li>Certified Vinyasa yoga instructor</li>
-        <li>Basic American Sign Language</li>
-        <li>Shadow puppets</li>
-      </ul>
-    </section>
-  </main>
-
-  <script>
-    {
-      const b = document.getElementById('print');
-      b.addEventListener('click', () => { try { window.print(); } catch (e) { b.textContent = 'Use your browser menu to print'; } });
-    }
-  </script>
+    </main>
+    <footer class="nilsbrown-footer-section kw-noprint">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4"><h5>Get in touch</h5><p><a href="mailto:kegan.witzki@gmail.com">kegan.witzki@gmail.com</a></p></div>
+                <div class="col-md-4"><h5>Location</h5><p>Las Vegas — Nevada</p></div>
+                <div class="col-md-4">
+                    <ul class="nilsbrown-footer-social-link">
+                        <li><a href="https://www.instagram.com/keganwitzki/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti-instagram"></i></a></li>
+                        <li><a href="https://open.spotify.com/artist/5AjHQkCJZB52KygmI5yCri" target="_blank" rel="noopener" aria-label="Spotify"><i class="ti-headphone-alt"></i></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=YXU1fv1GFpA" target="_blank" rel="noopener" aria-label="YouTube"><i class="ti-youtube"></i></a></li>
+                        <li><a href="https://www.imdb.com/name/nm6754800/" target="_blank" rel="noopener" aria-label="IMDb"><i class="ti-video-clapper"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="kw-copy">© <span id="year">2026</span> Kegan Witzki · <a href="index.html">Home</a> · <a href="audit.html">Site audit</a></p>
+        </div>
+    </footer>
+    <script src="nils/js/plugins/jquery-3.7.1.min.js"></script>
+    <script src="nils/js/plugins/bootstrap.min.js"></script>
+    <script src="nils/js/plugins/owl.carousel.min.js"></script>
+    <script src="nils/js/plugins/jquery.magnific-popup.min.js"></script>
+    <script src="nils/js/plugins/YouTubePopUp.js"></script>
+    <script src="nils/js/plugins/jquery.easing.1.3.js"></script>
+    <script src="nils/js/plugins/smooth-scroll.min.js"></script>
+    <script src="nils/js/plugins/wow.js"></script>
+    <script src="nils/js/custom.js"></script>
+    <script src="assets/js/kegan.js"></script>
+    <script>
+    document.getElementById('print').addEventListener('click', function () {
+        try { window.print(); } catch (e) { this.textContent = 'Use your browser menu to print'; }
+    });
+    </script>
 </body>
 </html>
