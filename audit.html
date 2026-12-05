@@ -1,417 +1,335 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Site Audit: keganwitzki.com | SEO, Performance, AI &amp; Accessibility</title>
-  <meta name="description" content="Technical audit of keganwitzki.com: SEO, performance, AI-assistant visibility and accessibility, with Lighthouse scores before and after the rebuild.">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#07050b">
-  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Monoton&family=Urbanist:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --night: #07050b;
-      --wall: #120d16;
-      --pink: #ff2d78;
-      --red: #ff2d55;
-      --cyan: #22e6ff;
-      --violet: #a46bff;
-      --amber: #ffb627;
-      --green: #39ff9a;
-      --text: #f3eef8;
-      --muted: #b9afc6;
-      --pad: 20px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0; color: var(--text); font-family: "Urbanist", system-ui, sans-serif;
-      font-size: 1.0625rem; line-height: 1.6;
-      background:
-        radial-gradient(70% 40% at 50% 0%, rgba(255, 45, 120, .16), transparent 70%),
-        radial-gradient(60% 40% at 100% 60%, rgba(34, 230, 255, .08), transparent 70%),
-        /* brick wall */
-        repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 44px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 2px, transparent 2px 92px),
-        var(--wall);
-      background-attachment: fixed;
-      -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
-    a { color: var(--cyan); }
-    img { max-width: 100%; display: block; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 var(--pad); }
-    :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
-
-    /* ---- Neon primitives ---- */
-    .neon { font-family: "Tilt Neon", system-ui, sans-serif; font-weight: 400; }
-    .glow-pink { color: #ffe3ef; text-shadow: 0 0 4px #fff, 0 0 10px var(--pink), 0 0 22px var(--pink), 0 0 44px var(--pink), 0 0 80px rgba(255,45,120,.6); }
-    .glow-cyan { color: #e6fcff; text-shadow: 0 0 4px #fff, 0 0 10px var(--cyan), 0 0 22px var(--cyan), 0 0 44px var(--cyan); }
-    .glow-amber { color: #fff4dc; text-shadow: 0 0 4px #fff, 0 0 10px var(--amber), 0 0 24px var(--amber), 0 0 48px var(--amber); }
-    .glow-violet { color: #f1e8ff; text-shadow: 0 0 4px #fff, 0 0 10px var(--violet), 0 0 24px var(--violet), 0 0 48px var(--violet); }
-    .flicker { animation: flicker 6s infinite; }
-    .flicker-slow { animation: flicker 11s infinite 2s; }
-    @keyframes flicker {
-      0%, 17%, 21%, 24%, 52%, 56%, 100% { opacity: 1; }
-      19%, 23%, 54% { opacity: .3; }
-    }
-
-    /* ---- Top bar ---- */
-    .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; }
-    .bar a.home { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; min-height: 44px; }
-    .bar img { width: 40px; height: 40px; }
-    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; text-decoration: none; font-weight: 800;
-      color: #fff; border: 2px solid var(--pink); box-shadow: 0 0 12px var(--pink), inset 0 0 12px rgba(255,45,120,.4); }
-
-    /* ---- Hero sign ---- */
-    .sign { text-align: center; padding: 34px 0 20px; }
-    .sign .open { font-family: "Monoton", cursive; font-size: clamp(2.4rem, 13vw, 7rem); line-height: 1.05; letter-spacing: .04em; margin: 0; }
-    .sign .sub { font-size: clamp(1.4rem, 6vw, 2.4rem); margin: 8px 0 0; }
-    .sign p.meta { color: var(--muted); margin: 16px auto 0; max-width: 40ch; }
-    .frame { border: 3px solid var(--cyan); border-radius: 26px; padding: 26px 18px; margin-top: 26px;
-      box-shadow: 0 0 6px #fff, 0 0 18px var(--cyan), 0 0 40px rgba(34,230,255,.5), inset 0 0 18px rgba(34,230,255,.35); }
-
-    /* ---- Scoreboard ---- */
-    .score { display: grid; gap: 26px; align-items: center; }
-    .gauge { position: relative; width: min(70vw, 260px); aspect-ratio: 1; margin: 0 auto; }
-    .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 6px var(--pink)) drop-shadow(0 0 16px var(--pink)); }
-    .gauge .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
-    .gauge .num b { font-family: "Tilt Neon"; font-weight: 400; font-size: 4.2rem; line-height: 1; }
-    .gauge .num span { color: var(--muted); font-weight: 700; letter-spacing: .14em; font-size: .85rem; text-transform: uppercase; }
-    .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-    .bars li { display: grid; gap: 6px; }
-    .bars .row { display: flex; justify-content: space-between; font-weight: 700; }
-    .bars .row span:last-child { font-family: "Tilt Neon"; }
-    .track { height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
-    .fill { height: 100%; border-radius: 99px; width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
-    .fill.r { background: var(--red); box-shadow: 0 0 10px var(--red), 0 0 20px var(--red); }
-    .fill.a { background: var(--amber); box-shadow: 0 0 10px var(--amber), 0 0 20px var(--amber); }
-    .fill.g { background: var(--green); box-shadow: 0 0 10px var(--green), 0 0 20px var(--green); }
-    .note { color: var(--muted); font-size: .92rem; margin-top: 14px; }
-
-    /* ---- Section heads ---- */
-    section { padding: 56px 0 10px; }
-    h2 { font-family: "Tilt Neon"; font-weight: 400; font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1.1; margin: 0 0 10px; }
-    .intro { color: var(--muted); max-width: 60ch; margin: 0 0 24px; }
-
-    /* ---- Legend ---- */
-    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; }
-    .legend li { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .95rem; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.05); }
-    .dot { width: 12px; height: 12px; border-radius: 50%; }
-    .dot.r { background: var(--red); box-shadow: 0 0 8px var(--red); }
-    .dot.a { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
-    .dot.v { background: var(--violet); box-shadow: 0 0 8px var(--violet); }
-
-    /* ---- Finding cards (neon tubes) ---- */
-    .findings { display: grid; gap: 22px; }
-    .finding {
-      position: relative; border-radius: 22px; padding: 24px 20px 20px;
-      background: rgba(10, 7, 14, .78);
-      border: 2px solid var(--c);
-      box-shadow: 0 0 4px rgba(255,255,255,.7), 0 0 14px var(--c), 0 0 34px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 14px color-mix(in srgb, var(--c) 30%, transparent);
-    }
-    .finding.r { --c: var(--red); }
-    .finding.a { --c: var(--amber); }
-    .finding.v { --c: var(--violet); }
-    .finding .tag {
-      position: absolute; top: -14px; left: 18px; padding: 3px 12px; border-radius: 999px;
-      background: var(--night); border: 2px solid var(--c); color: #fff; font-weight: 800; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
-      box-shadow: 0 0 10px var(--c);
-    }
-    .finding h3 { font-family: "Tilt Neon"; font-weight: 400; font-size: 1.55rem; line-height: 1.2; margin: 6px 0 12px; color: #fff; text-shadow: 0 0 8px var(--c), 0 0 18px var(--c); }
-    .finding dl { margin: 0; display: grid; gap: 12px; }
-    .finding dt { font-weight: 800; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
-    .finding dd { margin: 2px 0 0; color: #e6dfee; }
-    .finding q { color: #fff; font-style: italic; }
-    .fixed { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: .9rem;
-      color: #04140b; background: var(--green); box-shadow: 0 0 10px var(--green), 0 0 22px rgba(57,255,154,.5); }
-    .todo { display: inline-flex; margin-top: 14px; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: .9rem; border: 2px dashed var(--amber); color: var(--amber); }
-
-    /* ---- Funnel ---- */
-    .funnel { display: grid; gap: 12px; counter-reset: s; list-style: none; padding: 0; margin: 0; }
-    .funnel li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
-    .funnel li::before { content: counter(s); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-family: "Tilt Neon"; font-size: 1.6rem;
-      border: 2px solid var(--cyan); box-shadow: 0 0 10px var(--cyan), inset 0 0 8px rgba(34,230,255,.4); color: #e6fcff; }
-    .funnel b { display: block; font-size: 1.1rem; }
-    .funnel span { color: var(--muted); }
-    .funnel .leak { color: var(--red); font-weight: 800; }
-
-    /* ---- Plan ---- */
-    .plan { display: grid; gap: 16px; }
-    .week { border-left: 3px solid var(--pink); padding: 4px 0 4px 18px; box-shadow: -6px 0 14px -8px var(--pink); }
-    .week h3 { font-family: "Tilt Neon"; font-weight: 400; font-size: 1.4rem; margin: 0 0 6px; }
-    .week ul { margin: 0; padding-left: 20px; color: #e6dfee; }
-    .week li { margin: 4px 0; }
-
-    .cta { text-align: center; padding: 60px 0 90px; }
-    .cta .big { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 30px; border-radius: 999px; font-weight: 800; font-size: 1.1rem; text-decoration: none; color: #fff;
-      background: var(--pink); box-shadow: 0 0 14px var(--pink), 0 0 40px var(--pink); }
-    footer { color: var(--muted); font-size: .9rem; text-align: center; padding: 0 0 40px; }
-
-
-    /* ---- Category heads, table, checklists ---- */
-    h3.cat { font-family: "Tilt Neon"; font-weight: 400; font-size: clamp(1.5rem, 5vw, 2rem); margin: 40px 0 26px; }
-    .tbl-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); }
-    .tbl { width: 100%; border-collapse: collapse; min-width: 460px; }
-    .tbl th, .tbl td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .tbl thead th { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .tbl td { font-family: "Tilt Neon"; font-size: 1.3rem; }
-    .tbl td.r { color: var(--red); text-shadow: 0 0 8px var(--red); }
-    .tbl td.a { color: var(--amber); text-shadow: 0 0 8px var(--amber); }
-    .tbl td.g { color: var(--green); text-shadow: 0 0 8px var(--green); }
-    .tbl tr.new { background: rgba(57,255,154,.05); }
-    .ck { list-style: none; padding: 0 !important; }
-    code { font-size: .9em; color: var(--cyan); }
-
-    @media (min-width: 760px) {
-      :root { --pad: 32px; }
-      body { font-size: 1.125rem; }
-      .frame { padding: 40px; }
-      .score { grid-template-columns: 280px 1fr; gap: 48px; }
-      .findings { grid-template-columns: 1fr 1fr; }
-      .finding { padding: 30px 28px 24px; }
-      .plan { grid-template-columns: repeat(3, 1fr); }
-      .funnel { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (prefers-reduced-motion: reduce) { .flicker, .flicker-slow { animation: none; } .fill { transition: none; } }
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Site Audit | keganwitzki.com: SEO, Performance, AI &amp; Accessibility</title>
+    <meta name="description" content="Technical audit of keganwitzki.com: SEO, performance, AI-assistant visibility and accessibility, with Lighthouse scores before and after the rebuild.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#F4F5F7">
+    <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="nils/css/plugins.css">
+    <link rel="stylesheet" href="nils/css/style.css">
+    <link rel="stylesheet" href="assets/css/kegan.css">
 </head>
 <body>
-  <div class="wrap">
-    <div class="bar">
-      <a class="home" href="index.html"><img src="assets/logo/kw-mark.svg" alt="" width="40" height="40">Kegan Witzki</a>
-      <a class="pill" href="index.html">See the new site →</a>
-    </div>
-
-    <header class="sign">
-      <p class="open glow-pink flicker" aria-label="Site audit">AUDIT</p>
-      <p class="sub neon glow-cyan flicker-slow">search · speed · AI · access</p>
-      <p class="meta">A technical review of <b>keganwitzki.com</b> (Weebly / Square Online behind Cloudflare), crawled 4–5 December 2026. Measured with Google Lighthouse (mobile) plus manual checks of search, AI-assistant and accessibility signals.</p>
+    <div class="preloader-bg"></div>
+    <div id="preloader"><div id="preloader-status"><div class="preloader-position loader"> <span></span> </div></div></div>
+    <div class="cursor js-cursor"></div>
+    <nav class="nilsbrown-menu" id="nilsbrown-navbar-spy" aria-label="Main menu">
+        <div class="nilsbrown-menu-inner" id="nilsbrown-navbar">
+            <ul class="list-unstyled">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Hire Me</a></li>
+                <li><a href="index.html#portfolio">Gallery</a></li>
+                <li><a href="index.html#videos">Videos</a></li>
+                <li><a href="resume.html">Résumé</a></li>
+                <li><a href="epk.html">Press Kit</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header class="nilsbrown-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-9 col-md-8">
+                    <div class="logo-wrap">
+                        <a href="index.html" class="kw-logo">
+                            <span>KEGAN <span class="kw-logo-thin">WITZKI</span></span><svg class="kw-logo-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24.5 15.5 L38 20 L24.5 24.5 L20 38 L15.5 24.5 L2 20 L15.5 15.5 Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-3 col-md-4 text-right nilsbrown-menu-burger-wrap"> <a href="#" class="nilsbrown-nav-toggle nilsbrown-js-nav-toggle" role="button" aria-label="Open menu" aria-controls="nilsbrown-navbar-spy" aria-expanded="false"><i></i></a> </div>
+            </div>
+        </div>
     </header>
+    <main>
+    <section class="section-padding pt-0 kw-resume-top kw-audit">
+        <div class="container">
+            <p class="kw-eyebrow wow" data-splitting>For Kegan · December 2026</p>
+            <h1 class="kw-page-title wow" data-splitting>Your Website Check-Up</h1>
+            <p class="mt-30 kw-audit-lead">Kegan, we ran keganwitzki.com through the same tests Google uses, and checked whether AI assistants like ChatGPT can find you. This page is the plain-English version of what we found, and how the new site compares. It's about the website only, not your work.</p>
 
-    <!-- ===== Scoreboard ===== -->
+    <!-- Scoreboard -->
     <div class="frame">
       <div class="score">
-        <div class="gauge" role="img" aria-label="Current site overall score 52 out of 100">
+        <div class="gauge" role="img" aria-label="Your current site scores 52 out of 100">
           <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
-            <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#ff2d78" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(24,25,29,.08)" stroke-width="10"/>
+            <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#18191d" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>
           </svg>
-          <div class="num"><b class="glow-pink">52</b><span>out of 100</span></div>
+          <div class="num"><b>52</b><span>out of 100</span></div>
         </div>
         <div>
-          <h2 class="glow-cyan" style="font-size:clamp(1.6rem,6vw,2.4rem)">Current site scorecard</h2>
+          <h2 class="kw-h4">Your current site, at a glance</h2>
           <ul class="bars">
-            <li><div class="row"><span>Performance (Lighthouse)</span><span>68</span></div><div class="track"><div class="fill a" data-w="68"></div></div></li>
-            <li><div class="row"><span>Accessibility (Lighthouse)</span><span>87</span></div><div class="track"><div class="fill a" data-w="87"></div></div></li>
-            <li><div class="row"><span>Best practices (Lighthouse)</span><span>58</span></div><div class="track"><div class="fill r" data-w="58"></div></div></li>
-            <li><div class="row"><span>Search &amp; entity checks</span><span>33</span></div><div class="track"><div class="fill r" data-w="33"></div></div></li>
-            <li><div class="row"><span>AI-assistant visibility</span><span>13</span></div><div class="track"><div class="fill r" data-w="13"></div></div></li>
+            <li><div class="bar-row"><span>Speed on phones</span><span>68</span></div><div class="track"><div class="fill a" data-w="68"></div></div></li>
+            <li><div class="bar-row"><span>Accessibility</span><span>87</span></div><div class="track"><div class="fill a" data-w="87"></div></div></li>
+            <li><div class="bar-row"><span>Technical health</span><span>58</span></div><div class="track"><div class="fill r" data-w="58"></div></div></li>
+            <li><div class="bar-row"><span>Google search basics</span><span>33</span></div><div class="track"><div class="fill r" data-w="33"></div></div></li>
+            <li><div class="bar-row"><span>Can AI assistants find you?</span><span>13</span></div><div class="track"><div class="fill r" data-w="13"></div></div></li>
           </ul>
-          <p class="note">Lighthouse scores are the average of Home, Gallery/Media and Resume on mobile. The two checklist scores are the share of checks passed (4 of 12 and 1 of 8, listed below). The overall number is the plain average of all five. This rates the website only.</p>
+          <p class="note">The first three come from Google's Lighthouse test on your phone-sized pages. The last two are simple pass/fail checklists (listed further down). The big number is the average.</p>
         </div>
       </div>
     </div>
 
-    <!-- ===== Lighthouse table ===== -->
+    <!-- Short version -->
+    <section aria-labelledby="tldr-title">
+      <h2 class="kw-h1" id="tldr-title">The Short Version</h2>
+      <div class="plan">
+        <div class="week"><h3>AI can't see you</h3><p>Your site's security settings block ChatGPT, Claude, Perplexity and Google's AI. When someone asks one of them for a Las Vegas comedic actor or immersive performer, it can't pull from your site.</p></div>
+        <div class="week"><h3>Google gets little to go on</h3><p>Your homepage is titled "Home", your résumé is a picture Google can't read, and a link texted to a producer shows a blank preview.</p></div>
+        <div class="week"><h3>It's slow on phones</h3><p>Pages take 5–7 seconds to show up on a phone. Google's target is under 2.5 seconds, and people leave before that.</p></div>
+      </div>
+    </section>
+
+    <!-- Before / after -->
     <section aria-labelledby="lh-title">
-      <h2 id="lh-title" class="glow-cyan">Lighthouse, before and after</h2>
-      <p class="intro">Mobile run, simulated slow 4G. Old site pages vs the rebuilt pages.</p>
+      <h2 class="kw-h1" id="lh-title">Current Site vs New Site</h2>
+      <p class="intro">Google Lighthouse scores, tested on a phone. 90+ is good.</p>
       <div class="tbl-wrap">
         <table class="tbl">
-          <thead><tr><th scope="col">Page</th><th scope="col">Perf.</th><th scope="col">Access.</th><th scope="col">Best pr.</th><th scope="col">SEO</th></tr></thead>
+          <thead><tr><th scope="col">Page</th><th scope="col">Speed</th><th scope="col">Access.</th><th scope="col">Health</th><th scope="col">SEO</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Old · Home</th><td class="a">66</td><td class="a">92</td><td class="r">58</td><td class="g">100</td></tr>
-            <tr><th scope="row">Old · Gallery / Media</th><td class="r">56</td><td class="r">79</td><td class="r">58</td><td class="a">83</td></tr>
-            <tr><th scope="row">Old · Resume</th><td class="a">82</td><td class="a">91</td><td class="r">58</td><td class="a">92</td></tr>
+            <tr><th scope="row">Current · Home</th><td class="a">66</td><td class="a">92</td><td class="r">58</td><td class="g">100</td></tr>
+            <tr><th scope="row">Current · Gallery</th><td class="r">56</td><td class="r">79</td><td class="r">58</td><td class="a">83</td></tr>
+            <tr><th scope="row">Current · Resume</th><td class="a">82</td><td class="a">91</td><td class="r">58</td><td class="a">92</td></tr>
             <tr class="new"><th scope="row">New · Home</th><td class="g">95</td><td class="g">99</td><td class="g">100</td><td class="g">100</td></tr>
             <tr class="new"><th scope="row">New · Press kit</th><td class="g">99</td><td class="g">98</td><td class="g">100</td><td class="g">100</td></tr>
             <tr class="new"><th scope="row">New · Résumé</th><td class="g">96</td><td class="g">100</td><td class="g">100</td><td class="g">100</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">Old Home: first paint 4.1 s, largest paint 5.0 s, 727 KiB, 3 s of render-blocking files. Old Gallery: largest paint 6.7 s, 4.2 MB. New pages: largest paint 1.8–2.8 s. Lighthouse's SEO score only checks basics, so a 100 there still hides the problems below.</p>
+      <p class="note">On a phone, your current homepage takes 5 seconds to fully appear and the gallery takes almost 7. The new pages appear in about 2. Lighthouse's SEO score only covers the basics, so a 100 there doesn't mean Google understands who you are. The details below cover what it misses.</p>
     </section>
 
-    <!-- ===== Findings ===== -->
+    <!-- Findings -->
     <section aria-labelledby="f-title">
-      <h2 id="f-title" class="glow-pink">What we found</h2>
-      <p class="intro">Red is blocking results today. Amber is costing speed or reach. Violet is upside that isn't being used yet.</p>
+      <h2 class="kw-h1" id="f-title">What We Found</h2>
       <ul class="legend">
-        <li><span class="dot r"></span>Critical</li>
-        <li><span class="dot a"></span>Fix soon</li>
-        <li><span class="dot v"></span>Opportunity</li>
+        <li><span class="dot r"></span>Big problem</li>
+        <li><span class="dot a"></span>Worth fixing</li>
+        <li><span class="dot v"></span>Easy win</li>
       </ul>
 
-      <h3 class="cat glow-amber">AI tools &amp; assistants</h3>
+      <h3 class="cat kw-h4">AI assistants (ChatGPT, Claude, Perplexity, Google AI)</h3>
       <div class="findings">
-        <article class="finding r">
-          <span class="tag">Critical</span>
-          <h3>AI crawlers are turned away at the door</h3>
-          <dl>
-            <div><dt>Found</dt><dd>Cloudflare blocks <b>ClaudeBot</b> outright (<q>Sorry, you have been blocked</q>) and serves a <q>Just a moment…</q> challenge (HTTP 403/429) to <b>GPTBot</b>, <b>PerplexityBot</b>, <b>Google-Extended</b> and Facebook's link-preview bot, even on robots.txt and sitemap.xml.</dd></div>
-            <div><dt>Why it matters</dt><dd>When someone asks ChatGPT, Claude, Perplexity or Google's AI "who's a comedic actor in Las Vegas?", those tools can only cite pages they can read. Right now they can't read his.</dd></div>
-          </dl>
-          <span class="fixed">✓ New site: robots.txt explicitly welcomes the major AI crawlers. To do: relax Bot Fight Mode when DNS moves</span>
-        </article>
-        <article class="finding r">
-          <span class="tag">Critical</span>
-          <h3>No machine-readable identity</h3>
-          <dl>
-            <div><dt>Found</dt><dd>No JSON-LD structured data on any page, no <code>sameAs</code> links tying the site to IMDb, Spotify or Instagram, and no llms.txt.</dd></div>
-            <div><dt>Why it matters</dt><dd>Search engines and AI models build an "entity" for a person from these signals. Without them, the site is just text that might be about someone named Kegan.</dd></div>
-          </dl>
-          <span class="fixed">✓ New site: Person + ProfilePage schema with sameAs links, and an llms.txt summary for AI tools</span>
-        </article>
-        <article class="finding a">
-          <span class="tag">Fix soon</span>
-          <h3>His credits are locked inside images</h3>
-          <dl>
-            <div><dt>Found</dt><dd>Both résumés (acting and writing) are JPG/PNG uploads, alt text <q>Picture</q>. Cirque du Soleil, LAMDA, Second City and every role exist only as pixels.</dd></div>
-            <div><dt>Why it matters</dt><dd>Neither Google nor AI tools nor screen readers can read them, so his strongest keywords never get indexed.</dd></div>
-          </dl>
-          <span class="fixed">✓ New site: full résumé as real text, plus a printable version</span>
-        </article>
+          <article class="finding r">
+            <span class="tag">Big problem</span>
+            <h3>Your site blocks AI assistants</h3>
+            <dl>
+              <div><dt>What we saw</dt><dd>Cloudflare, the security service in front of your site, blocks Claude's crawler outright and shows a "checking your browser" wall to ChatGPT's, Perplexity's and Google's AI crawlers.</dd></div>
+              <div><dt>What it means for you</dt><dd>More people now ask an AI "who should I hire?" instead of Googling. Those tools only recommend people they can read about, and right now they can't read your site.</dd></div>
+            </dl>
+            <span class="fixed">✓ The new site openly welcomes AI crawlers. One settings change in Cloudflare finishes the job.</span>
+          </article>
+          <article class="finding r">
+            <span class="tag">Big problem</span>
+            <h3>Nothing tells computers who you are</h3>
+            <dl>
+              <div><dt>What we saw</dt><dd>There's no behind-the-scenes "name tag" code (called structured data) linking your site to your IMDb, Spotify and Instagram.</dd></div>
+              <div><dt>What it means for you</dt><dd>Google and AI tools piece together who a person is from these links. Without them, you're just a name on a page, not "Kegan Witzki, Las Vegas actor."</dd></div>
+            </dl>
+            <span class="fixed">✓ The new site has it, plus an AI-friendly summary file (llms.txt).</span>
+          </article>
+          <article class="finding a">
+            <span class="tag">Worth fixing</span>
+            <h3>Your résumé is a picture</h3>
+            <dl>
+              <div><dt>What we saw</dt><dd>Both résumés are image files. Cirque du Soleil, LAMDA, Second City and every role are pixels, not text.</dd></div>
+              <div><dt>What it means for you</dt><dd>Google, AI tools and screen readers can't read a picture, so your best credits never show up in search.</dd></div>
+            </dl>
+            <span class="fixed">✓ The new site has your full résumé as real text, with a print button.</span>
+          </article>
       </div>
 
-      <h3 class="cat glow-cyan">Search (SEO)</h3>
+      <h3 class="cat kw-h4">Google search</h3>
       <div class="findings">
-        <article class="finding r">
-          <span class="tag">Critical</span>
-          <h3>Page title "Home", no H1, blank share card</h3>
-          <dl>
-            <div><dt>Found</dt><dd>The home page title is <q>Home</q>. No page has an H1 (his name is an H2). There's no canonical tag. The share image is Weebly's blank placeholder, so texted links show no photo.</dd></div>
-            <div><dt>Why it matters</dt><dd>Title and H1 are the strongest on-page ranking signals. "Kegan Witzki Las Vegas actor" should own page one; a title of "Home" doesn't help.</dd></div>
-          </dl>
-          <span class="fixed">✓ New site: descriptive titles, one H1 per page, canonical tags, real Open Graph images</span>
-        </article>
-        <article class="finding a">
-          <span class="tag">Fix soon</span>
-          <h3>Missing descriptions and alt text</h3>
-          <dl>
-            <div><dt>Found</dt><dd>Gallery/Media, Writing, Resume and Contact have no meta description. Home's reads <q>Welcome to the website of Kegan Witzki! … Come on in!</q> Gallery photos have empty alt text.</dd></div>
-            <div><dt>Why it matters</dt><dd>Google writes its own snippet when there isn't one, and image search can't place any of his photos.</dd></div>
-          </dl>
-          <span class="fixed">✓ New site: unique descriptions on every page, descriptive alt on every image</span>
-        </article>
-        <article class="finding v">
-          <span class="tag">Opportunity</span>
-          <h3>No Search Console, no off-site profiles</h3>
-          <dl>
-            <div><dt>Found</dt><dd>We couldn't confirm a Google Search Console property. IMDb exists but nothing links to it, and there's no Wikidata entry to anchor a knowledge panel.</dd></div>
-            <div><dt>Opportunity</dt><dd>Verify Search Console and submit the sitemap. Link IMDb ↔ site both ways. A Wikidata item with his credits is a strong knowledge-panel and AI-citation signal.</dd></div>
-          </dl>
-          <span class="todo">To do: Search Console + sitemap in week 1</span>
-        </article>
+          <article class="finding r">
+            <span class="tag">Big problem</span>
+            <h3>Your homepage is called "Home"</h3>
+            <dl>
+              <div><dt>What we saw</dt><dd>That's the title Google shows in results. There's no main headline on any page, and texting your link shows a blank grey preview.</dd></div>
+              <div><dt>What it means for you</dt><dd>When a producer googles you or shares your link, there's no photo and no pitch. It looks unfinished.</dd></div>
+            </dl>
+            <span class="fixed">✓ The new site has proper titles, a headline on every page, and your photo on link previews.</span>
+          </article>
+          <article class="finding a">
+            <span class="tag">Worth fixing</span>
+            <h3>Missing page summaries and photo descriptions</h3>
+            <dl>
+              <div><dt>What we saw</dt><dd>Most pages have no summary for Google to show under the link. The homepage summary says "Welcome… Come on in!" Gallery photos have no descriptions.</dd></div>
+              <div><dt>What it means for you</dt><dd>Google writes its own blurb when you don't, and your photos can't show up in image search.</dd></div>
+            </dl>
+            <span class="fixed">✓ The new site has a summary on every page and a description on every photo.</span>
+          </article>
+          <article class="finding v">
+            <span class="tag">Easy win</span>
+            <h3>Not connected to Google's tools</h3>
+            <dl>
+              <div><dt>What we saw</dt><dd>We couldn't find your site in Google Search Console (Google's free dashboard for site owners). Your IMDb page doesn't link to your site.</dd></div>
+              <div><dt>What it means for you</dt><dd>Connecting these takes about 15 minutes and helps Google build a knowledge panel for you (the info box beside search results).</dd></div>
+            </dl>
+            <span class="todo">Next step: we set up Search Console at launch, and you add your site link to IMDb.</span>
+          </article>
       </div>
 
-      <h3 class="cat glow-pink">Performance</h3>
+      <h3 class="cat kw-h4">Speed</h3>
       <div class="findings">
-        <article class="finding r">
-          <span class="tag">Critical</span>
-          <h3>5–7 second load on phones</h3>
-          <dl>
-            <div><dt>Found</dt><dd>Largest paint 5.0 s on Home and 6.7 s on Gallery/Media (4.2 MB, 8 YouTube players and Spotify all loading up front). 197 KiB of unused JavaScript, including jQuery 1.8.3 from 2012.</dd></div>
-            <div><dt>Why it matters</dt><dd>Google's "good" bar is 2.5 s. Slow pages rank lower and lose mobile visitors before anything appears.</dd></div>
-          </dl>
-          <span class="fixed">✓ New site: compressed images, lazy loading, videos load only on tap</span>
-        </article>
-        <article class="finding a">
-          <span class="tag">Fix soon</span>
-          <h3>Best practices: 58 on every page</h3>
-          <dl>
-            <div><dt>Found</dt><dd>Deprecated browser APIs, third-party cookies from the platform's tracker, and console errors flagged by Chrome.</dd></div>
-            <div><dt>Why it matters</dt><dd>These are platform-level and can't be fixed from inside Weebly. Chrome is phasing out third-party cookies entirely.</dd></div>
-          </dl>
-          <span class="fixed">✓ New site: 100. Plain static pages, no trackers</span>
-        </article>
+          <article class="finding r">
+            <span class="tag">Big problem</span>
+            <h3>5–7 seconds to load on a phone</h3>
+            <dl>
+              <div><dt>What we saw</dt><dd>The gallery page is 4.2 MB and loads 8 YouTube players and a Spotify player all at once. The site also runs code from 2012.</dd></div>
+              <div><dt>What it means for you</dt><dd>Most people give a page about 3 seconds. Slow sites also rank lower on Google.</dd></div>
+            </dl>
+            <span class="fixed">✓ The new site loads in about 2 seconds. Videos only load when you tap play.</span>
+          </article>
+          <article class="finding a">
+            <span class="tag">Worth fixing</span>
+            <h3>Old platform code</h3>
+            <dl>
+              <div><dt>What we saw</dt><dd>Chrome flags outdated code and third-party tracking cookies on every page.</dd></div>
+              <div><dt>What it means for you</dt><dd>This comes from Weebly itself, so it can't be fixed without moving off the platform.</dd></div>
+            </dl>
+            <span class="fixed">✓ The new site scores 100. No trackers, no platform baggage.</span>
+          </article>
       </div>
 
-      <h3 class="cat glow-violet">Accessibility</h3>
+      <h3 class="cat kw-h4">Accessibility</h3>
       <div class="findings">
-        <article class="finding a">
-          <span class="tag">Fix soon</span>
-          <h3>Contrast, labels and unnamed links</h3>
-          <dl>
-            <div><dt>Found</dt><dd>Low-contrast text on every page. On Gallery/Media: embedded players without titles, images without alt text and icon links without names (score 79).</dd></div>
-            <div><dt>Why it matters</dt><dd>Screen-reader users hear "link, link, frame". These same fixes also help search engines understand the page.</dd></div>
-          </dl>
-          <span class="fixed">✓ New site: AA contrast, labelled form, named icon links, keyboard-friendly menu (Esc closes)</span>
-        </article>
-        <article class="finding v">
-          <span class="tag">Opportunity</span>
-          <h3>Captions on video</h3>
-          <dl>
-            <div><dt>Found</dt><dd>We couldn't confirm corrected captions on his YouTube videos.</dd></div>
-            <div><dt>Opportunity</dt><dd>Corrected captions make the reel accessible and give YouTube and Google a full transcript to index.</dd></div>
-          </dl>
-          <span class="todo">To do: upload corrected captions for the reel</span>
-        </article>
+          <article class="finding a">
+            <span class="tag">Worth fixing</span>
+            <h3>Hard to use with a screen reader</h3>
+            <dl>
+              <div><dt>What we saw</dt><dd>Some text is too faint to read easily. On the gallery page, videos and icons have no labels, so a screen reader just says "link, link, frame."</dd></div>
+              <div><dt>What it means for you</dt><dd>Casting offices and venues increasingly check this. The same fixes also help Google understand your pages.</dd></div>
+            </dl>
+            <span class="fixed">✓ The new site has readable contrast, labelled buttons and links, and a menu that works with a keyboard.</span>
+          </article>
+          <article class="finding v">
+            <span class="tag">Easy win</span>
+            <h3>Captions on your videos</h3>
+            <dl>
+              <div><dt>What we saw</dt><dd>We couldn't confirm your YouTube videos have corrected captions.</dd></div>
+              <div><dt>What it means for you</dt><dd>Captions make your reel watchable on mute and give Google a transcript to search.</dd></div>
+            </dl>
+            <span class="todo">Optional: upload corrected captions for your reel.</span>
+          </article>
       </div>
     </section>
 
-    <!-- ===== Checklists ===== -->
+    <!-- Checklists -->
     <section aria-labelledby="ck-title">
-      <h2 id="ck-title" class="glow-violet">The checklists</h2>
-      <p class="intro">How the two non-Lighthouse scores were counted. ✗ = old site fails, ✓ = old site passes. Everything is passed by the new site except where noted.</p>
+      <h2 class="kw-h1" id="ck-title">How We Scored It</h2>
+      <p class="intro">✓ means your current site passes, ✗ means it doesn't. The new site passes all of them; the four AI-crawler checks pass once your domain points to it.</p>
       <div class="plan">
         <div class="week">
-          <h3 class="glow-cyan">Search &amp; entity · 4/12</h3>
-          <ul class="ck">
-            <li>✗ Descriptive page title</li><li>✗ Meta description on every page</li><li>✗ One H1 per page</li><li>✗ Canonical tags</li><li>✗ Person structured data</li><li>✗ Real share image</li><li>✗ Image alt text</li><li>✗ Credits as text</li><li>✓ robots.txt</li><li>✓ XML sitemap</li><li>✓ HTTPS</li><li>✓ Mobile viewport</li>
-          </ul>
+          <h3>Google search basics · 4 of 12</h3>
+          <ul class="ck"><li>✗ Descriptive page title</li><li>✗ Summary on every page</li><li>✗ A headline on every page</li><li>✗ Tells Google the official address of each page</li><li>✗ "Name tag" code (structured data)</li><li>✗ Photo on link previews</li><li>✗ Photo descriptions</li><li>✗ Credits as readable text</li><li>✓ robots.txt file</li><li>✓ Sitemap</li><li>✓ Secure (https)</li><li>✓ Fits phone screens</li></ul>
         </div>
         <div class="week">
-          <h3 class="glow-amber">AI-assistant visibility · 1/8</h3>
-          <ul class="ck">
-            <li>✗ GPTBot can read the site</li><li>✗ ClaudeBot can read the site</li><li>✗ PerplexityBot can read the site</li><li>✗ Google-Extended can read the site</li><li>✗ llms.txt</li><li>✗ Structured data with sameAs</li><li>✗ Credits in crawlable text</li><li>✓ Plain-text bio on the home page</li>
-          </ul>
-          <p class="note">The four crawler checks pass once the domain points to the new site or Cloudflare's bot rules are relaxed.</p>
+          <h3>Can AI find you? · 1 of 8</h3>
+          <ul class="ck"><li>✗ ChatGPT can read the site</li><li>✗ Claude can read the site</li><li>✗ Perplexity can read the site</li><li>✗ Google AI can read the site</li><li>✗ AI summary file (llms.txt)</li><li>✗ Links to your other profiles in code</li><li>✗ Credits as readable text</li><li>✓ A written bio on the homepage</li></ul>
         </div>
       </div>
     </section>
 
-    <!-- ===== Plan ===== -->
-    <section aria-labelledby="plan-title">
-      <h2 id="plan-title" class="glow-amber">Launch checklist</h2>
-      <p class="intro">Most of this is done in the new build. What's left needs his accounts.</p>
+    <!-- Cost -->
+    <section aria-labelledby="cost-title">
+      <h2 class="kw-h1" id="cost-title">What Your Current Site Costs</h2>
+      <p class="intro">keganwitzki.com was registered in October 2014, so you've been paying for a website for about 12 years. Your site has no "Powered by Weebly/Square" badge, which means it's on a paid plan; the free plan can't use your own domain. Here's our estimate. Your Square billing history has the exact figure.</p>
+      <div class="tbl-wrap">
+        <table class="tbl kw-cost">
+          <thead><tr><th scope="col">Period</th><th scope="col">Likely plan</th><th scope="col">Rate</th><th scope="col">Total (est.)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2014–2021 (7 yrs)</th><td>Weebly paid plan</td><td>about $12 / mo</td><td>$1,000</td></tr>
+            <tr><th scope="row">2022–2024 (3 yrs)</th><td>Square Online Plus</td><td>$29 / mo</td><td>$1,040</td></tr>
+            <tr><th scope="row">2025–2026 (2 yrs)</th><td>Square Online Plus</td><td>$49 / mo</td><td>$1,180</td></tr>
+            <tr class="total"><th scope="row">So far</th><td colspan="2">If you stayed on an older, cheaper Weebly plan the whole time, it's closer to $1,700</td><td>$1,700–$3,200</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="plan mt-30">
+        <div class="week"><h3>Keep the current site</h3><p class="kw-big">$144–$588 <small>every year</small></p><p>That's $720–$2,940 over the next 5 years, and Square's Plus plan has already gone up from $29 to $49 a month.</p></div>
+        <div class="week"><h3>New site</h3><p class="kw-big">$700 <small>one time</small></p><p>Friend price (30% off). No monthly plan: it's hosted free on GitHub Pages and it's yours to keep. It pays for itself in about 1–5 years, depending on which plan you're on now.</p></div>
+        <div class="week"><h3>Either way</h3><p class="kw-big">$22 <small>a year</small></p><p>Your domain renewal at GoDaddy stays the same, whichever site you use. We left it out of the comparison.</p></div>
+      </div>
+      <p class="note">Estimates use Weebly's typical paid-plan price for the early years and Square Online Plus pricing (billed yearly) since 2022.</p>
+    </section>
+
+    <!-- Decision -->
+    <section aria-labelledby="go-title">
+      <h2 class="kw-h1" id="go-title">Your Call</h2>
+      <p class="intro">You can keep the current site and fix what Weebly allows, or switch to the new one, which already fixes almost everything above.</p>
       <div class="plan">
         <div class="week">
-          <h3 class="glow-pink">Go live</h3>
+          <h3>Keep the current site</h3>
           <ul>
-            <li>Point keganwitzki.com at the new site (GitHub Pages)</li>
-            <li>In Cloudflare: turn off Bot Fight Mode, allow verified bots and AI crawlers</li>
-            <li>Add redirect pages for the old Weebly URLs so existing links still land</li>
+            <li>Rename pages and add summaries in Weebly settings</li>
+            <li>Relax the Cloudflare bot settings</li>
+            <li>Speed, the image résumé and the platform code stay as they are</li>
+            <li>Keep paying $144–$588 a year for the plan</li>
           </ul>
         </div>
         <div class="week">
-          <h3 class="glow-cyan">Get indexed</h3>
+          <h3>Switch to the new site</h3>
           <ul>
-            <li>Verify Google Search Console and Bing Webmaster Tools; submit the sitemap</li>
-            <li>Link the site from IMDb, Instagram and Linktree</li>
-            <li>Create a Wikidata item with credits and sameAs links</li>
+            <li>Everything marked ✓ above, plus a press kit, a booking form and your 2026 work</li>
+            <li>One-time fee of $700 (friend price, 30% off). No monthly plan, free hosting on GitHub Pages</li>
+            <li>2 rounds of revisions, then live this week</li>
           </ul>
         </div>
         <div class="week">
-          <h3 class="glow-violet">Keep it fresh</h3>
+          <h3>What we'd need from you</h3>
           <ul>
-            <li>Update "Latest" monthly: fresh dates help search and AI answers</li>
-            <li>Add corrected captions to the reel</li>
-            <li>Re-run this audit 30 days after launch</li>
+            <li>Your notes on the new site</li>
+            <li>Any newer headshots you'd like to use</li>
+            <li>Access to your domain (keganwitzki.com) so we can point it at the new site</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <div class="cta">
-      <p class="neon glow-pink flicker" style="font-size:clamp(1.8rem,7vw,3rem);margin:0 0 22px">the fix is lit</p>
-      <a class="big" href="index.html">See the new site →</a>
-    </div>
-    <footer>Audit prepared by The Creatorie for Kegan Witzki · December 2026 · Lighthouse 13, mobile. Public pages crawled 4–5 Dec 2026.</footer>
-  </div>
-
+            <div class="btn-wrap text-left mt-45">
+                <div class="btn-link"> <a href="index.html">See the new site <i class="ti-arrow-right"></i></a> <span class="btn-block color1 animation-bounce"></span> </div>
+                <div class="btn-link"> <a href="epk.html">See the press kit <i class="ti-arrow-right"></i></a> <span class="btn-block color2 animation-bounce"></span> </div>
+            </div>
+            <p class="note mt-30">Prepared by The Creatorie · Tested with Google Lighthouse 13 (mobile) · Current site checked 4–5 Dec 2026.</p>
+        </div>
+    </section>
+    </main>
+    <footer class="nilsbrown-footer-section kw-noprint">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4"><h2 class="kw-foot">Get in touch</h2><p><a href="mailto:kegan.witzki@gmail.com">kegan.witzki@gmail.com</a></p></div>
+                <div class="col-md-4"><h2 class="kw-foot">Location</h2><p>Las Vegas — Nevada</p></div>
+                <div class="col-md-4">
+                    <ul class="nilsbrown-footer-social-link">
+                        <li><a href="https://www.instagram.com/keganwitzki/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti-instagram"></i></a></li>
+                        <li><a href="https://open.spotify.com/artist/5AjHQkCJZB52KygmI5yCri" target="_blank" rel="noopener" aria-label="Spotify"><i class="ti-headphone-alt"></i></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=YXU1fv1GFpA" target="_blank" rel="noopener" aria-label="YouTube"><i class="ti-youtube"></i></a></li>
+                        <li><a href="https://www.imdb.com/name/nm6754800/" target="_blank" rel="noopener" aria-label="IMDb"><i class="ti-video-clapper"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="kw-copy">© <span id="year">2026</span> Kegan Witzki · <a href="index.html">Home</a> · <a href="resume.html">Résumé</a> · <a href="epk.html">Press kit</a></p>
+        </div>
+    </footer>
+    <script src="nils/js/plugins/jquery-3.7.1.min.js"></script>
+    <script src="nils/js/plugins/bootstrap.min.js"></script>
+    <script src="nils/js/plugins/owl.carousel.min.js"></script>
+    <script src="nils/js/plugins/jquery.magnific-popup.min.js"></script>
+    <script src="nils/js/plugins/YouTubePopUp.js"></script>
+    <script src="nils/js/plugins/jquery.easing.1.3.js"></script>
+    <script src="nils/js/plugins/smooth-scroll.min.js"></script>
+    <script src="nils/js/plugins/wow.js"></script>
+    <script src="nils/js/custom.js"></script>
+    <script src="assets/js/kegan.js"></script>
   <script>
     // Light up the bars and the gauge when they scroll into view
     const run = () => {
@@ -420,7 +338,7 @@
     };
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { run(); io.disconnect(); } }, { threshold: .2 });
-      io.observe(document.querySelector('.frame'));
+      io.observe(document.querySelector('.kw-audit .frame'));
     } else run();
   </script>
 </body>
