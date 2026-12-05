@@ -124,3 +124,21 @@ document.querySelectorAll('.kw-copy-btn').forEach(function (btn) {
         }
     });
 });
+
+/* "Hire Me" cards: stacked list on phones, carousel on bigger screens */
+(function ($) {
+    var $svc = $('.services .owl-carousel');
+    if (!$svc.length) { return; }
+    var opts = { loop: true, margin: 10, dots: false, nav: false, responsive: { 0: { items: 1 }, 600: { items: 2 }, 1000: { items: 3 } } };
+    var mq = window.matchMedia('(max-width: 767px)');
+    var apply = function () {
+        if (mq.matches) {
+            if ($svc.hasClass('owl-loaded')) { $svc.trigger('destroy.owl.carousel'); }
+            $svc.removeClass('owl-carousel owl-theme').addClass('kw-stack');
+        } else if ($svc.hasClass('kw-stack')) {
+            $svc.removeClass('kw-stack').addClass('owl-carousel owl-theme').owlCarousel(opts);
+        }
+    };
+    apply();
+    if (mq.addEventListener) { mq.addEventListener('change', apply); } else { mq.addListener(apply); }
+})(jQuery);
