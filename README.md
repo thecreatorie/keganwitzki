@@ -5,6 +5,7 @@ A mobile-first, one-page entertainer site for Kegan Witzki (Las Vegas actor, com
 | File | What it is |
 | --- | --- |
 | `index.html` | The new site: hero with logomark, about, "Hire me for" service lanes, reel, credits, gallery, music & podcast, writing, booking form |
+| `resume.html` | Printable one-page résumé, updated with 2026 AREA15 and immersive credits taken from his Instagram |
 | `audit.html` | A neon-style audit of the current site, Instagram and Linktree, with a scorecard, missed opportunities and a 30-day plan |
 | `assets/logo/kw-mark.svg` | Neon "KW" monogram with an orbit ring (a nod to *SOS Humanity*) and a Vegas sparkle |
 | `assets/logo/favicon.svg` | Favicon version of the mark |
@@ -23,4 +24,5 @@ Static HTML, CSS and JS with no build step and no dependencies. Open `index.html
 2. **Reel:** the featured "Demo Reel" is from 2019. Replace the `data-id` on the first `.lite-yt` once a 2026 sizzle reel exists.
 3. **Writing links:** all writing pieces point to his Medium profile. Swap in direct article URLs.
 4. **Photos:** the Instagram images are 512–640px wide. Ask Kegan for full-resolution originals, especially the leather-jacket hero shot.
-5. **Cloudflare:** relax Bot Fight Mode so link previews and crawlers aren't blocked (see the audit).
+5. **Résumé:** the new 2026 credits come only from public Instagram captions and tags: Liquid Gold at Oddyssey Noir / AREA15, an LED robot act at an AREA15 Nevada Donor Network event, Van Gogh living art for Skin City, and STC Photos editorial. Have Kegan confirm the role titles and add his other AREA15 and Vegas work, which wasn't visible to a logged-out visitor.
+6. **Cloudflare:** relax Bot Fight Mode so link previews and crawlers aren't blocked (see the audit).

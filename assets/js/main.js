@@ -55,7 +55,7 @@
   }
 
   /* ---------- Lite YouTube embeds ---------- */
-  $$('.lite-yt').forEach(btn => {
+  $$('button.lite-yt').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.id;
       const f = document.createElement('iframe');
@@ -149,8 +149,8 @@
       `Name: ${d.name}`, `Email: ${d.email}`, `Booking: ${d.type}`,
       `Date: ${d.date || 'TBD'}`, `Venue / city: ${d.venue || 'TBD'}`, '', d.message
     ].join('\n');
-    window.location.href = `mailto:kegan.witzki@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = 'Opening your email app. Thanks, talk soon!';
+    try { window.location.href = `mailto:kegan.witzki@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; } catch (err) { /* some viewers block mailto */ }
+    status.textContent = "Your email app should open with this filled in. If it doesn't, email kegan.witzki@gmail.com directly.";
   });
 
   /* ---------- Footer year ---------- */

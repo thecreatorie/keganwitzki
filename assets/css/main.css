@@ -187,6 +187,7 @@ p { margin: 0 0 1em; }
 .menu.open li:nth-child(6) a { transition-delay: .2s; }
 .menu.open li:nth-child(7) a { transition-delay: .24s; }
 .menu.open li:nth-child(8) a { transition-delay: .28s; }
+.menu.open li:nth-child(9) a { transition-delay: .32s; }
 .menu-foot { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
 .menu-foot a.small-link { font-weight: 600; color: var(--muted-dark); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .menu-foot a.small-link:hover { color: #fff; }
