@@ -53,29 +53,18 @@
             <h1 class="kw-page-title wow" data-splitting>Your Website Check-Up</h1>
             <p class="mt-30 kw-audit-lead">Kegan, we ran keganwitzki.com through the same tests Google uses, and checked whether AI assistants like ChatGPT can find you. This page is the plain-English version of what we found, and how the new site compares. It's about the website only, not your work.</p>
 
-    <!-- Scoreboard -->
-    <div class="frame">
-      <div class="score">
-        <div class="gauge" role="img" aria-label="Your current site scores 52 out of 100">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(24,25,29,.08)" stroke-width="10"/>
-            <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#18191d" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>
-          </svg>
-          <div class="num"><b>52</b><span>out of 100</span></div>
-        </div>
-        <div>
-          <h2 class="kw-h4">Your current site, at a glance</h2>
-          <ul class="bars">
-            <li><div class="bar-row"><span>Speed on phones</span><span>68</span></div><div class="track"><div class="fill a" data-w="68"></div></div></li>
-            <li><div class="bar-row"><span>Accessibility</span><span>87</span></div><div class="track"><div class="fill a" data-w="87"></div></div></li>
-            <li><div class="bar-row"><span>Technical health</span><span>58</span></div><div class="track"><div class="fill r" data-w="58"></div></div></li>
-            <li><div class="bar-row"><span>Google search basics</span><span>33</span></div><div class="track"><div class="fill r" data-w="33"></div></div></li>
-            <li><div class="bar-row"><span>Can AI assistants find you?</span><span>13</span></div><div class="track"><div class="fill r" data-w="13"></div></div></li>
-          </ul>
-          <p class="note">The first three come from Google's Lighthouse test on your phone-sized pages. The last two are simple pass/fail checklists (listed further down). The big number is the average.</p>
-        </div>
+    <!-- At a glance -->
+    <section aria-labelledby="glance-title" class="pt-glance">
+      <h2 class="kw-h1" id="glance-title">At a Glance</h2>
+      <p class="intro">Your current site scored on five things that decide whether people (and Google, and AI) find you. 90+ is good.</p>
+      <div class="stats">
+        <div class="stat a"><p class="stat-num">68<small>/100</small></p><h3>Speed on phones</h3><p class="stat-tag">Needs work</p><p>Pages take 5–7 seconds to show up.</p></div>
+        <div class="stat a"><p class="stat-num">87<small>/100</small></p><h3>Accessibility</h3><p class="stat-tag">Needs work</p><p>Faint text and unlabelled buttons.</p></div>
+        <div class="stat r"><p class="stat-num">58<small>/100</small></p><h3>Technical health</h3><p class="stat-tag">Poor</p><p>Outdated platform code and trackers.</p></div>
+        <div class="stat r"><p class="stat-num">33<small>/100</small></p><h3>Google basics</h3><p class="stat-tag">Poor</p><p>Passes 4 of 12 basic checks.</p></div>
+        <div class="stat r"><p class="stat-num">13<small>/100</small></p><h3>Found by AI</h3><p class="stat-tag">Poor</p><p>ChatGPT and others are blocked.</p></div>
       </div>
-    </div>
+    </section>
 
     <!-- Short version -->
     <section aria-labelledby="tldr-title">
@@ -332,16 +321,5 @@
     <script src="nils/js/plugins/wow.js"></script>
     <script src="nils/js/custom.js"></script>
     <script src="assets/js/kegan.js"></script>
-  <script>
-    // Light up the bars and the gauge when they scroll into view
-    const run = () => {
-      document.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%');
-      document.getElementById('ring').style.strokeDashoffset = 314.16 * (1 - .52);
-    };
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { run(); io.disconnect(); } }, { threshold: .2 });
-      io.observe(document.querySelector('.kw-audit .frame'));
-    } else run();
-  </script>
 </body>
 </html>
