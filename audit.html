@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Audit: keganwitzki.com | Missed Opportunities in Neon</title>
+  <meta name="description" content="A neon-lit audit of keganwitzki.com, his Instagram and his Linktree: where Kegan Witzki is leaving Las Vegas bookings on the table, and how the new site fixes it.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#07050b">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Monoton&family=Urbanist:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #07050b;
+      --wall: #120d16;
+      --pink: #ff2d78;
+      --red: #ff2d55;
+      --cyan: #22e6ff;
+      --violet: #a46bff;
+      --amber: #ffb627;
+      --green: #39ff9a;
+      --text: #f3eef8;
+      --muted: #b9afc6;
+      --pad: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; color: var(--text); font-family: "Urbanist", system-ui, sans-serif;
+      font-size: 1.0625rem; line-height: 1.6;
+      background:
+        radial-gradient(70% 40% at 50% 0%, rgba(255, 45, 120, .16), transparent 70%),
+        radial-gradient(60% 40% at 100% 60%, rgba(34, 230, 255, .08), transparent 70%),
+        /* brick wall */
+        repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 44px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 2px, transparent 2px 92px),
+        var(--wall);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: var(--cyan); }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 var(--pad); }
+    :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+    /* ---- Neon primitives ---- */
+    .neon { font-family: "Tilt Neon", system-ui, sans-serif; font-weight: 400; }
+    .glow-pink { color: #ffe3ef; text-shadow: 0 0 4px #fff, 0 0 10px var(--pink), 0 0 22px var(--pink), 0 0 44px var(--pink), 0 0 80px rgba(255,45,120,.6); }
+    .glow-cyan { color: #e6fcff; text-shadow: 0 0 4px #fff, 0 0 10px var(--cyan), 0 0 22px var(--cyan), 0 0 44px var(--cyan); }
+    .glow-amber { color: #fff4dc; text-shadow: 0 0 4px #fff, 0 0 10px var(--amber), 0 0 24px var(--amber), 0 0 48px var(--amber); }
+    .glow-violet { color: #f1e8ff; text-shadow: 0 0 4px #fff, 0 0 10px var(--violet), 0 0 24px var(--violet), 0 0 48px var(--violet); }
+    .flicker { animation: flicker 6s infinite; }
+    .flicker-slow { animation: flicker 11s infinite 2s; }
+    @keyframes flicker {
+      0%, 17%, 21%, 24%, 52%, 56%, 100% { opacity: 1; }
+      19%, 23%, 54% { opacity: .3; }
+    }
+
+    /* ---- Top bar ---- */
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; }
+    .bar a.home { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; min-height: 44px; }
+    .bar img { width: 40px; height: 40px; }
+    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; text-decoration: none; font-weight: 800;
+      color: #fff; border: 2px solid var(--pink); box-shadow: 0 0 12px var(--pink), inset 0 0 12px rgba(255,45,120,.4); }
+
+    /* ---- Hero sign ---- */
+    .sign { text-align: center; padding: 34px 0 20px; }
+    .sign .open { font-family: "Monoton", cursive; font-size: clamp(2.4rem, 13vw, 7rem); line-height: 1.05; letter-spacing: .04em; margin: 0; }
+    .sign .sub { font-size: clamp(1.4rem, 6vw, 2.4rem); margin: 8px 0 0; }
+    .sign p.meta { color: var(--muted); margin: 16px auto 0; max-width: 40ch; }
+    .frame { border: 3px solid var(--cyan); border-radius: 26px; padding: 26px 18px; margin-top: 26px;
+      box-shadow: 0 0 6px #fff, 0 0 18px var(--cyan), 0 0 40px rgba(34,230,255,.5), inset 0 0 18px rgba(34,230,255,.35); }
+
+    /* ---- Scoreboard ---- */
+    .score { display: grid; gap: 26px; align-items: center; }
+    .gauge { position: relative; width: min(70vw, 260px); aspect-ratio: 1; margin: 0 auto; }
+    .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 6px var(--pink)) drop-shadow(0 0 16px var(--pink)); }
+    .gauge .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+    .gauge .num b { font-family: "Tilt Neon"; font-weight: 400; font-size: 4.2rem; line-height: 1; }
+    .gauge .num span { color: var(--muted); font-weight: 700; letter-spacing: .14em; font-size: .85rem; text-transform: uppercase; }
+    .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .bars li { display: grid; gap: 6px; }
+    .bars .row { display: flex; justify-content: space-between; font-weight: 700; }
+    .bars .row span:last-child { font-family: "Tilt Neon"; }
+    .track { height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .fill { height: 100%; border-radius: 99px; width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+    .fill.r { background: var(--red); box-shadow: 0 0 10px var(--red), 0 0 20px var(--red); }
+    .fill.a { background: var(--amber); box-shadow: 0 0 10px var(--amber), 0 0 20px var(--amber); }
+    .fill.g { background: var(--green); box-shadow: 0 0 10px var(--green), 0 0 20px var(--green); }
+    .note { color: var(--muted); font-size: .92rem; margin-top: 14px; }
+
+    /* ---- Section heads ---- */
+    section { padding: 56px 0 10px; }
+    h2 { font-family: "Tilt Neon"; font-weight: 400; font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1.1; margin: 0 0 10px; }
+    .intro { color: var(--muted); max-width: 60ch; margin: 0 0 24px; }
+
+    /* ---- Legend ---- */
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; }
+    .legend li { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .95rem; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.05); }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .dot.a { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .dot.v { background: var(--violet); box-shadow: 0 0 8px var(--violet); }
+
+    /* ---- Finding cards (neon tubes) ---- */
+    .findings { display: grid; gap: 22px; }
+    .finding {
+      position: relative; border-radius: 22px; padding: 24px 20px 20px;
+      background: rgba(10, 7, 14, .78);
+      border: 2px solid var(--c);
+      box-shadow: 0 0 4px rgba(255,255,255,.7), 0 0 14px var(--c), 0 0 34px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 14px color-mix(in srgb, var(--c) 30%, transparent);
+    }
+    .finding.r { --c: var(--red); }
+    .finding.a { --c: var(--amber); }
+    .finding.v { --c: var(--violet); }
+    .finding .tag {
+      position: absolute; top: -14px; left: 18px; padding: 3px 12px; border-radius: 999px;
+      background: var(--night); border: 2px solid var(--c); color: #fff; font-weight: 800; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+      box-shadow: 0 0 10px var(--c);
+    }
+    .finding h3 { font-family: "Tilt Neon"; font-weight: 400; font-size: 1.55rem; line-height: 1.2; margin: 6px 0 12px; color: #fff; text-shadow: 0 0 8px var(--c), 0 0 18px var(--c); }
+    .finding dl { margin: 0; display: grid; gap: 12px; }
+    .finding dt { font-weight: 800; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+    .finding dd { margin: 2px 0 0; color: #e6dfee; }
+    .finding q { color: #fff; font-style: italic; }
+    .fixed { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: .9rem;
+      color: #04140b; background: var(--green); box-shadow: 0 0 10px var(--green), 0 0 22px rgba(57,255,154,.5); }
+    .todo { display: inline-flex; margin-top: 14px; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: .9rem; border: 2px dashed var(--amber); color: var(--amber); }
+
+    /* ---- Funnel ---- */
+    .funnel { display: grid; gap: 12px; counter-reset: s; list-style: none; padding: 0; margin: 0; }
+    .funnel li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+    .funnel li::before { content: counter(s); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-family: "Tilt Neon"; font-size: 1.6rem;
+      border: 2px solid var(--cyan); box-shadow: 0 0 10px var(--cyan), inset 0 0 8px rgba(34,230,255,.4); color: #e6fcff; }
+    .funnel b { display: block; font-size: 1.1rem; }
+    .funnel span { color: var(--muted); }
+    .funnel .leak { color: var(--red); font-weight: 800; }
+
+    /* ---- Plan ---- */
+    .plan { display: grid; gap: 16px; }
+    .week { border-left: 3px solid var(--pink); padding: 4px 0 4px 18px; box-shadow: -6px 0 14px -8px var(--pink); }
+    .week h3 { font-family: "Tilt Neon"; font-weight: 400; font-size: 1.4rem; margin: 0 0 6px; }
+    .week ul { margin: 0; padding-left: 20px; color: #e6dfee; }
+    .week li { margin: 4px 0; }
+
+    .cta { text-align: center; padding: 60px 0 90px; }
+    .cta .big { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 30px; border-radius: 999px; font-weight: 800; font-size: 1.1rem; text-decoration: none; color: #fff;
+      background: var(--pink); box-shadow: 0 0 14px var(--pink), 0 0 40px var(--pink); }
+    footer { color: var(--muted); font-size: .9rem; text-align: center; padding: 0 0 40px; }
+
+    @media (min-width: 760px) {
+      :root { --pad: 32px; }
+      body { font-size: 1.125rem; }
+      .frame { padding: 40px; }
+      .score { grid-template-columns: 280px 1fr; gap: 48px; }
+      .findings { grid-template-columns: 1fr 1fr; }
+      .finding { padding: 30px 28px 24px; }
+      .plan { grid-template-columns: repeat(3, 1fr); }
+      .funnel { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { .flicker, .flicker-slow { animation: none; } .fill { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <a class="home" href="index.html"><img src="assets/logo/kw-mark.svg" alt="" width="40" height="40">Kegan Witzki</a>
+      <a class="pill" href="index.html">See the new site →</a>
+    </div>
+
+    <header class="sign">
+      <p class="open glow-pink flicker" aria-label="Site audit">AUDIT</p>
+      <p class="sub neon glow-cyan flicker-slow">where the bookings are leaking</p>
+      <p class="meta">A review of <b>keganwitzki.com</b>, <b>@keganwitzki</b> on Instagram and his <b>Linktree</b>, done December 2026 from the point of view of a Las Vegas talent buyer.</p>
+    </header>
+
+    <!-- ===== Scoreboard ===== -->
+    <div class="frame">
+      <div class="score">
+        <div class="gauge" role="img" aria-label="Overall score 32 out of 100">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
+            <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#ff2d78" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>
+          </svg>
+          <div class="num"><b class="glow-pink">32</b><span>out of 100</span></div>
+        </div>
+        <div>
+          <h2 class="glow-cyan" style="font-size:clamp(1.6rem,6vw,2.4rem)">Current site scorecard</h2>
+          <ul class="bars">
+            <li><div class="row"><span>Booking conversion</span><span>2/10</span></div><div class="track"><div class="fill r" data-w="20"></div></div></li>
+            <li><div class="row"><span>SEO &amp; link previews</span><span>2/10</span></div><div class="track"><div class="fill r" data-w="20"></div></div></li>
+            <li><div class="row"><span>Content freshness</span><span>3/10</span></div><div class="track"><div class="fill r" data-w="30"></div></div></li>
+            <li><div class="row"><span>Social → site funnel</span><span>3/10</span></div><div class="track"><div class="fill r" data-w="30"></div></div></li>
+            <li><div class="row"><span>Brand &amp; positioning</span><span>4/10</span></div><div class="track"><div class="fill a" data-w="40"></div></div></li>
+            <li><div class="row"><span>Mobile experience</span><span>5/10</span></div><div class="track"><div class="fill a" data-w="50"></div></div></li>
+          </ul>
+          <p class="note">These scores are our judgment, based on what we found, and they rate his web presence only, not his work. A Las Vegas buyer can't tell from the current site what Kegan does, that he's local, or how to book him.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Findings ===== -->
+    <section aria-labelledby="f-title">
+      <h2 id="f-title" class="glow-pink">Missed opportunities</h2>
+      <p class="intro">Each light marks a leak. Red ones cost bookings today. Amber ones chip away at trust. Violet ones are new money left on the table.</p>
+      <ul class="legend">
+        <li><span class="dot r"></span>Critical</li>
+        <li><span class="dot a"></span>Fix soon</li>
+        <li><span class="dot v"></span>Growth</li>
+      </ul>
+
+      <div class="findings">
+        <article class="finding r">
+          <span class="tag">Critical</span>
+          <h3>There's no "Book me" anywhere</h3>
+          <dl>
+            <div><dt>Found</dt><dd>The menu is Home / Gallery / Writing / Resume / Contact. The contact page just says <q>Feel free to leave a message</q> with name, email and comment fields. Nothing asks for an event type, date or venue, and no page has a booking button.</dd></div>
+            <div><dt>Why it hurts</dt><dd>Event planners and casting teams skim for about 10 seconds. If they can't find "book" they move on to the next act on GigSalad.</dd></div>
+          </dl>
+          <span class="fixed">✓ Fixed: "Book Kegan" in the hero, a floating Book button on phones, and a booking form with event type, date and venue</span>
+        </article>
+
+        <article class="finding r">
+          <span class="tag">Critical</span>
+          <h3>The Linktree skips the website</h3>
+          <dl>
+            <div><dt>Found</dt><dd>linktr.ee/keganwitzki has just two links: the <i>SOS Humanity</i> album and the podcast. There's no website, no reel and no booking link, and the Instagram bio only links to the Linktree.</dd></div>
+            <div><dt>Why it hurts</dt><dd>Instagram is where he's most active, and there's no path from a viral reel to a paid gig. Every profile visit dead-ends at a podcast.</dd></div>
+          </dl>
+          <span class="todo">To do: add "Book Kegan for your event" at the top, then Website, Reel, Album, Podcast</span>
+        </article>
+
+        <article class="finding r">
+          <span class="tag">Critical</span>
+          <h3>Three different "Kegans"</h3>
+          <dl>
+            <div><dt>Found</dt><dd>The website says <q>a comedian from Chicago</q>. Instagram says <q>Immersive Performance | EDM Satirist</q>. The resume reads as a legit stage actor. The immersive and nightlife work all over his Instagram (living art, LED walkabouts, cabaret, body paint) doesn't appear on the website at all.</dd></div>
+            <div><dt>Why it hurts</dt><dd>Buyers book what they can picture. "All-encompassing Las Vegas entertainer" has to be said out loud and shown, the same way on every platform.</dd></div>
+          </dl>
+          <span class="fixed">✓ Fixed: one headline, "Las Vegas entertainer: actor · comedian · immersive · musician · writer," plus six bookable service lanes</span>
+        </article>
+
+        <article class="finding r">
+          <span class="tag">Critical</span>
+          <h3>Sharing the link shows a blank card</h3>
+          <dl>
+            <div><dt>Found</dt><dd>The page title is literally <q>Home</q>. The meta description is <q>Welcome to the website of Kegan Witzki! … Come on in!</q> The share image (og:image) is Weebly's <i>blank placeholder</i>. There's no structured data, and the keyword list is "Kegan, Witzki, Dr. Folklore."</dd></div>
+            <div><dt>Why it hurts</dt><dd>When a producer texts the link to a colleague, the preview has no photo and no pitch. Google gets no signal that he's a Las Vegas performer.</dd></div>
+          </dl>
+          <span class="fixed">✓ Fixed: keyword-rich title and description, a share image, and Person schema linked to IMDb, Spotify, Instagram and the rest</span>
+        </article>
+
+        <article class="finding a">
+          <span class="tag">Fix soon</span>
+          <h3>The news is out of date</h3>
+          <dl>
+            <div><dt>Found</dt><dd>The home page "NEWS" still says <q>He will star in "Thunder Bulge" at the V Theater this April</q> and <q>"SOS Humanity: The Album" will be released this year</q>. The footer reads © 2025. The headline video is titled <q>DEMO REEL 2019</q>, and the downloadable PDF CV is from <i>June 2019</i>.</dd></div>
+            <div><dt>Why it hurts</dt><dd>Out-of-date news reads as "not working right now," which is the opposite of a booked-and-busy Vegas act.</dd></div>
+          </dl>
+          <span class="todo">To do: cut a 60-second 2026 sizzle reel (Mad Apple, Scream'd, immersive clips from Instagram)</span>
+        </article>
+
+        <article class="finding a">
+          <span class="tag">Fix soon</span>
+          <h3>The resume is a photo of a page</h3>
+          <dl>
+            <div><dt>Found</dt><dd>Both resumes (acting and writing) are uploaded as JPG/PNG images. On a phone the text is tiny and needs pinch-zoom. Google can't read it, and neither can screen readers.</dd></div>
+            <div><dt>Why it hurts</dt><dd>Credits like <i>Cirque du Soleil</i>, <i>LAMDA</i> and <i>Second City</i> are his best search terms, and right now they're invisible to search.</dd></div>
+          </dl>
+          <span class="fixed">✓ Fixed: credits rebuilt as real text, plus a printable résumé page with his 2026 AREA15 work added</span>
+        </article>
+
+        <article class="finding a">
+          <span class="tag">Fix soon</span>
+          <h3>Bot wall at the door</h3>
+          <dl>
+            <div><dt>Found</dt><dd>During our crawl the site served Cloudflare's <q>Performing security verification</q> challenge and rate-limited image requests (HTTP 429).</dd></div>
+            <div><dt>Why it hurts</dt><dd>Link-preview bots (iMessage, Slack, casting platforms) and some crawlers may get the challenge page instead of the site. The settings are worth checking.</dd></div>
+          </dl>
+          <span class="todo">To do: in Cloudflare, lower Bot Fight Mode and allow verified bots</span>
+        </article>
+
+        <article class="finding a">
+          <span class="tag">Fix soon</span>
+          <h3>A heavy, unlabeled media page</h3>
+          <dl>
+            <div><dt>Found</dt><dd>The gallery loads 8 full YouTube players and a Spotify player all at once, with only loose labels. One placeholder says <q>Currently making compilation of all playable instruments</q>.</dd></div>
+            <div><dt>Why it hurts</dt><dd>It's slow on cellular data, and buyers can't tell which clip shows the skill they're hiring for.</dd></div>
+          </dl>
+          <span class="fixed">✓ Fixed: a titled video gallery that plays in a pop-up; nothing loads until you press play</span>
+        </article>
+
+        <article class="finding a">
+          <span class="tag">Fix soon</span>
+          <h3>Typos and mismatched credits</h3>
+          <dl>
+            <div><dt>Found</dt><dd><q>it's production company</q> should be "its." <q>Replace Sugar with With Beneficial Addictive's</q> has a doubled word. The bio says <q>General Manager</q> and <q>Everyone Else</q>, but the resume says <q>Birdie the Manager</q> and <q>Everybody Else</q>.</dd></div>
+            <div><dt>Why it hurts</dt><dd>Small things, but casting directors notice when credits don't match.</dd></div>
+          </dl>
+          <span class="fixed">✓ Fixed: copy cleaned up and credits matched to the resume</span>
+        </article>
+
+        <article class="finding v">
+          <span class="tag">Growth</span>
+          <h3>No social proof</h3>
+          <dl>
+            <div><dt>Found</dt><dd>No press quotes, reviews, testimonials or venue logos, even though he has Cirque du Soleil, New York-New York, Majestic Rep and an award-winning podcast to point to.</dd></div>
+            <div><dt>Opportunity</dt><dd>Collect 3 to 5 quotes from directors, producers and castmates, plus press for <i>Scream'd</i>. Add a venues logo bar under the hero.</dd></div>
+          </dl>
+          <span class="todo">To do: collect the quotes, then add a press strip under the hero</span>
+        </article>
+
+        <article class="finding v">
+          <span class="tag">Growth</span>
+          <h3>Not listed where Vegas buyers shop</h3>
+          <dl>
+            <div><dt>Found</dt><dd>His IMDb page exists but isn't linked anywhere. We found no GigSalad, The Bash, Backstage or Casting Networks profile, and no Google Business Profile.</dd></div>
+            <div><dt>Opportunity</dt><dd>Corporate planners search "Las Vegas emcee," "immersive performer Las Vegas" and "roaming entertainer." Each listing should link back to the new booking section.</dd></div>
+          </dl>
+          <span class="todo">To do: claim 4 listings in week 2</span>
+        </article>
+
+        <article class="finding v">
+          <span class="tag">Growth</span>
+          <h3>Instagram isn't working as a storefront</h3>
+          <dl>
+            <div><dt>Found</dt><dd>1,340 followers and strong immersive content, but the bio has no "Las Vegas," no "booking" and no contact. The highlight is called <q>Weird Neighbors</q>, and nothing is pinned to show the range.</dd></div>
+            <div><dt>Opportunity</dt><dd>Bio: "Las Vegas entertainer · Cirque du Soleil's Mad Apple · Immersive / comedy / music · Book ↓". Pin three posts (sizzle, immersive, music). Add highlights for Book, Reel, Credits and Press.</dd></div>
+          </dl>
+          <span class="todo">To do: a 15-minute profile refresh</span>
+        </article>
+
+        <article class="finding v">
+          <span class="tag">Growth</span>
+          <h3>No packages, EPK or email list</h3>
+          <dl>
+            <div><dt>Found</dt><dd>There's no one-page EPK or tech rider for planners, no packaged offers (such as "Roaming character, 2 × 45 min" or "Emcee + custom song"), and no email signup for <i>SOS Humanity</i> fans.</dd></div>
+            <div><dt>Opportunity</dt><dd>Packages make pricing easy to say yes to. An email list turns podcast listeners into show audiences.</dd></div>
+          </dl>
+          <span class="todo">To do: 3 packages and an EPK PDF</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Funnel ===== -->
+    <section aria-labelledby="funnel-title">
+      <h2 id="funnel-title" class="glow-violet">How a buyer gets lost today</h2>
+      <p class="intro">We followed the path a talent buyer takes from Instagram to a booking.</p>
+      <ol class="funnel">
+        <li><div><b>Sees a reel on Instagram</b><span>Great immersive content, but the bio doesn't say Vegas or bookable. <span class="leak">Leak.</span></span></div></li>
+        <li><div><b>Taps the bio link</b><span>Lands on a Linktree with only the album and the podcast. <span class="leak">Big leak.</span></span></div></li>
+        <li><div><b>Googles his name, finds the site</b><span>A bot check, then a page titled "Home" with a 2019 reel. <span class="leak">Leak.</span></span></div></li>
+        <li><div><b>Tries to book</b><span>A generic comment form with no date, no event type and no response time. <span class="leak">Drop-off.</span></span></div></li>
+      </ol>
+    </section>
+
+    <!-- ===== Plan ===== -->
+    <section aria-labelledby="plan-title">
+      <h2 id="plan-title" class="glow-amber">The 30-day light-up plan</h2>
+      <p class="intro">In order of booking impact. Week 1 is mostly done the moment the new site goes live.</p>
+      <div class="plan">
+        <div class="week">
+          <h3 class="glow-pink">Week 1: Go live</h3>
+          <ul>
+            <li>Launch the new site (built and ready)</li>
+            <li>Point keganwitzki.com at it and relax the Cloudflare bot settings</li>
+            <li>Rebuild the Linktree: Book → Site → Reel → Album → Pod</li>
+            <li>Rewrite the Instagram bio, pin 3 posts, add highlights</li>
+          </ul>
+        </div>
+        <div class="week">
+          <h3 class="glow-cyan">Week 2: Get found</h3>
+          <ul>
+            <li>Set up GigSalad, The Bash, Backstage and a Google Business Profile</li>
+            <li>Link IMDb and clean up its credits</li>
+            <li>Ask 5 directors and producers for quotes</li>
+            <li>Connect the booking form to Formspree or Netlify Forms</li>
+          </ul>
+        </div>
+        <div class="week">
+          <h3 class="glow-violet">Weeks 3–4: Sell the show</h3>
+          <ul>
+            <li>Cut a 60-second 2026 sizzle reel to replace the 2019 one</li>
+            <li>Publish 3 packages and a one-page EPK PDF</li>
+            <li>Add an email signup for show and podcast news</li>
+            <li>Post a "now booking for the holidays and conventions" reel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta">
+      <p class="neon glow-pink flicker" style="font-size:clamp(1.8rem,7vw,3rem);margin:0 0 22px">the fix is lit</p>
+      <a class="big" href="index.html">See the new site →</a>
+    </div>
+    <footer>Audit prepared by The Creatorie for Kegan Witzki · December 2026 · Based on public pages crawled on 4 Dec 2026.</footer>
+  </div>
+
+  <script>
+    // Light up the bars and the gauge when they scroll into view
+    const run = () => {
+      document.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%');
+      document.getElementById('ring').style.strokeDashoffset = 314.16 * (1 - .32);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { run(); io.disconnect(); } }, { threshold: .2 });
+      io.observe(document.querySelector('.frame'));
+    } else run();
+  </script>
+</body>
+</html>
