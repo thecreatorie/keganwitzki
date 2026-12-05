@@ -580,4 +580,5 @@ h1, h2, h3, h4, h5, h6 { color: var(--ink); }
 @media (min-width: 381px) and (max-width: 991px) { .kw-audit .stat:last-child { grid-column: 1 / -1; } }
 /* Hire Me cards stacked on phones */
 .services .kw-stack { display: grid; gap: 16px; }
+@media (min-width: 600px) { .services .kw-stack { grid-template-columns: 1fr 1fr; } }
 .services .kw-stack .item { margin: 0; }

@@ -130,7 +130,7 @@ document.querySelectorAll('.kw-copy-btn').forEach(function (btn) {
     var $svc = $('.services .owl-carousel');
     if (!$svc.length) { return; }
     var opts = { loop: true, margin: 10, dots: false, nav: false, responsive: { 0: { items: 1 }, 600: { items: 2 }, 1000: { items: 3 } } };
-    var mq = window.matchMedia('(max-width: 767px)');
+    var mq = window.matchMedia('(max-width: 991px)');
     var apply = function () {
         if (mq.matches) {
             if ($svc.hasClass('owl-loaded')) { $svc.trigger('destroy.owl.carousel'); }
