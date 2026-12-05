@@ -29,5 +29,5 @@ Static HTML, CSS and JS with no build step. Open `index.html` in a browser, or h
 2. **Reel:** the featured "Demo Reel" is from 2019. Swap the first video link in `#videos` once a 2026 sizzle reel exists.
 3. **Testimonials:** the "Where you've seen me" box lists credits, not quotes. Swap in real quotes from producers or clients when he has them.
 4. **Photos:** the Instagram images are 512–640px wide. Ask Kegan for full-resolution originals, especially the leather-jacket hero shot.
-5. **Résumé:** the new 2026 credits come only from public Instagram captions and tags: Liquid Gold at Oddyssey Noir / AREA15, an LED robot act at an AREA15 Nevada Donor Network event, Van Gogh living art for Skin City, and STC Photos editorial. Have Kegan confirm the role titles and add his other AREA15 and Vegas work, which wasn't visible to a logged-out visitor.
+5. **Résumé:** the new 2026 credits come only from public Instagram captions and tags: an LED robot act at an AREA15 Nevada Donor Network event, Van Gogh living art for Skin City, and STC Photos editorial. Have Kegan confirm the role titles and add his other AREA15 and Vegas work, which wasn't visible to a logged-out visitor.
 6. **Cloudflare:** relax Bot Fight Mode so link previews and crawlers aren't blocked (see the audit).
