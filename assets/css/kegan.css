@@ -171,22 +171,23 @@ a { color: var(--ink); }
 }
 
 /* ---------- Gallery: even crops for mixed portrait/landscape photos ---------- */
-.portfolio .wrapper-img { aspect-ratio: 4 / 5; overflow: hidden; }
+.portfolio .img-block { align-items: stretch; }
+.portfolio .wrapper-img { width: 100%; aspect-ratio: 4 / 5; overflow: hidden; }
 .portfolio .wrapper-img img { height: 100%; object-fit: cover; }
 .portfolio .title-block h4 { color: #fff; }
 .portfolio .title-block p { color: rgba(255,255,255,.8); }
-/* Touch screens have no hover, so show captions under the photo */
+.portfolio .title-block {
+    left: 0; right: 0; bottom: 0;
+    padding: 60px 20px 18px;
+    text-align: left;
+    background: linear-gradient(transparent, rgba(24,25,29,.75));
+}
+.portfolio .title-block h4 { font-size: 20px; }
+.portfolio .title-block p { font-size: 14px; }
+.portfolio .img-block:hover img { opacity: .85; }
+/* Touch screens have no hover, so captions always show */
 @media (hover: none) {
-    .portfolio .img-block .title-block {
-        position: static;
-        opacity: 1;
-        transform: none;
-        padding: 14px 0 0;
-        text-align: left;
-    }
-    .portfolio .title-block h4 { color: var(--ink); font-size: 20px; margin: 0; }
-    .portfolio .title-block p { color: var(--text); margin: 0; }
-    .portfolio .img-block:hover img { opacity: 1; }
+    .portfolio .title-block { opacity: 1; transform: none; }
     .portfolio .img-block:hover .wrapper-img { transform: none; }
 }
 
@@ -400,3 +401,6 @@ html { scroll-behavior: auto !important; }
     .profile.mb-45 { margin-bottom: 16px !important; }
     a { text-decoration: none !important; }
 }
+
+.kw-about-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+@media (max-width: 767px) { .kw-about-img { margin-top: 30px; } }
